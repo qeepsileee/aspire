@@ -1,5 +1,10 @@
-// app/page.tsx
+'use client'
+import { useEffect } from 'react';
+import hero from '@/public/hero.jpg'
+import Image from 'next/image';
 import Link from "next/link";
+import AOS from 'aos';
+import 'aos/dist/aos.css'; 
 
 function cn(...c: Array<string | false | undefined>) {
   return c.filter(Boolean).join(" ");
@@ -16,14 +21,15 @@ function Stat({
   title: string;
   subtitle?: string;
 }) {
-  const cls =
-    tone === "dark"
-      ? "bg-[#0b2f2d] text-white"
-      : tone === "mint"
-      ? "bg-[#dfffc5] text-slate-900"
-      : "bg-white text-slate-900 border border-slate-200";
+const cls =
+  tone === "dark"
+    ? "bg-[#0b1f33] text-white"
+    : tone === "mint"
+    ? "bg-[#e6f0ff] text-slate-900"
+    : "bg-white text-slate-900 border border-slate-200";
 
   const sub = tone === "dark" ? "text-white/70" : "text-slate-600";
+
 
   return (
     <div
@@ -47,9 +53,10 @@ function MetricCard() {
   return (
     <div className="rounded-[26px] border border-slate-200 bg-white p-6 shadow-sm">
       <div className="flex items-center justify-between">
-        <div className="h-9 w-9 rounded-xl bg-[#dfffc5] flex items-center justify-center text-[#0b2f2d] font-bold">
-          ▦
-        </div>
+       <div className="h-9 w-9 rounded-xl bg-[#dbeafe] flex items-center justify-center text-[#0b1f33] font-bold">
+  ▦
+</div>
+
         <div className="text-slate-400">⋮</div>
       </div>
 
@@ -70,7 +77,7 @@ function ServiceCard({
   desc: string;
 }) {
   return (
-    <div className="rounded-2xl bg-[#0f3b39] border border-white/10 p-6 text-white shadow-sm">
+    <div className="rounded-2xl bg-[#102a44] border border-white/10 p-6 text-white shadow-sm" data-aos="flip-left">
       <div className="flex items-start justify-between gap-4">
         <div className="h-10 w-10 rounded-xl bg-white/10 flex items-center justify-center">
           ✦
@@ -84,23 +91,29 @@ function ServiceCard({
 }
 
 export default function Home() {
+   useEffect(() => {
+    AOS.init({
+      duration: 1000, // Optional: animation duration in milliseconds
+      once: true,      // Optional: animation happens only once per element
+    });
+    // AOS.refresh() is useful if your content is dynamic and changes after initial load
+  }, []); // The empty dependency array ensures this runs only once on mount
   return (
     <main
-      className="min-h-screen bg-[#eef2f3]"
-      style={{
-        // можно подогнать под логотип
-        ["--brand-dark" as any]: "#0b2f2d",
-        ["--brand-mint" as any]: "#dfffc5",
-      }}
-    >
-    
+  className="min-h-screen bg-[#eef2f3]"
+  style={{
+    ["--brand-dark" as any]: "#0b1f33",
+    ["--brand-mint" as any]: "#e6f0ff",
+  }}
+>
           <div className="rounded-[24px] bg-[#f7faf9] border border-slate-200 overflow-hidden shadow-sm">
-            {/* HERO */}
+
             <section className="relative px-5 md:px-10 pt-10 md:pt-14 pb-8 md:pb-10">
-              <div className="mx-auto max-w-3xl text-center">
-                <h1 className="text-3xl md:text-6xl font-semibold tracking-tight text-slate-900">
+              <div  data-aos="fade-down" className="mx-auto max-w-3xl text-center">
+                <h1 className=" text-3xl md:text-6xl font-semibold tracking-tight text-slate-900">
                   Юридические и бухгалтерские услуги{" "}
-                  <span className="text-[#0b2f2d]">для бизнеса</span>
+                  <span className="text-[#2563eb]">для бизнеса</span>
+
                 </h1>
 
                 <p className="mt-4 text-sm md:text-base text-slate-600 leading-relaxed">
@@ -111,7 +124,7 @@ export default function Home() {
                 <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
                   <Link
                     href="/request"
-                    className="inline-flex items-center justify-center rounded-full bg-[#0b2f2d] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:opacity-95 active:opacity-90"
+                   className="inline-flex items-center justify-center rounded-full bg-[#0b1f33] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:opacity-95 active:opacity-90"
                   >
                     Получить консультацию
                   </Link>
@@ -136,20 +149,20 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* row cards */}
-              <div className="mt-10 grid gap-4 md:grid-cols-12 items-end">
-                {/* image placeholder card */}
+              <div className="mt-10 grid gap-4 md:grid-cols-12 items-end" >
                 <div className="md:col-span-3">
-                  <div className="rounded-[26px] overflow-hidden border border-slate-200 bg-white shadow-sm">
+                  <div data-aos="flip-left" className=" rounded-[26px] overflow-hidden border border-slate-200 bg-white shadow-sm">
                     <div
+                    
                       className="h-48 md:h-44 w-full"
                       style={{
-                        background:
-                          "linear-gradient(135deg, rgba(11,47,45,0.10), rgba(223,255,197,0.65)), radial-gradient(60% 60% at 30% 30%, rgba(11,47,45,0.18), transparent 60%)",
-                      }}
+  background:
+    "linear-gradient(135deg, rgba(11,31,51,0.10), rgba(219,234,254,0.85)), radial-gradient(60% 60% at 30% 30%, rgba(11,31,51,0.18), transparent 60%)",
+}}
+
                     />
-                    <div className="p-4">
-                      <div className="text-sm font-semibold text-slate-900">
+                    <div className="p-4" >
+                      <div className="text-sm font-semibold text-slate-900" >
                         Деловой подход
                       </div>
                       <div className="mt-1 text-xs text-slate-600">
@@ -159,7 +172,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="md:col-span-2">
+                <div className="md:col-span-2" data-aos="flip-left">
                   <Stat
                     tone="dark"
                     big="100+"
@@ -168,11 +181,11 @@ export default function Home() {
                   />
                 </div>
 
-                <div className="md:col-span-3">
+                <div className="md:col-span-3" data-aos="flip-left">
                   <MetricCard />
                 </div>
 
-                <div className="md:col-span-2">
+                <div className="md:col-span-2" data-aos="flip-left">
                   <Stat
                     tone="mint"
                     big="6+"
@@ -181,7 +194,7 @@ export default function Home() {
                   />
                 </div>
 
-                <div className="md:col-span-2">
+                <div className="md:col-span-2" data-aos="flip-left">
                   <Stat
                     tone="dark"
                     title="Оптимизация процессов"
@@ -191,8 +204,7 @@ export default function Home() {
               </div>
             </section>
 
-            {/* DARK SERVICES SECTION */}
-            <section className="bg-[#0b2f2d] px-5 md:px-10 py-12 md:py-14">
+            <section className="bg-[#0b1f33] px-5 md:px-10 py-12 md:py-14">
               <div className="mx-auto max-w-4xl text-center">
                 <h2 className="text-2xl md:text-4xl font-semibold text-white">
                   Эффективные и комплексные услуги
@@ -234,17 +246,17 @@ export default function Home() {
                 <Link
                   href="/services"
                   className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100"
+                  data-aos="flip-left"
                 >
                   Все услуги
                 </Link>
               </div>
             </section>
 
-            {/* LIGHT INTEGRATIONS SECTION */}
             <section className="px-5 md:px-10 py-12 md:py-16 bg-[#f7faf9]">
-              <div className="grid gap-8 lg:grid-cols-12 items-center">
-                <div className="lg:col-span-5">
-                  <h3 className="text-2xl md:text-4xl font-semibold text-slate-900">
+              <div className="grid gap-8 lg:grid-cols-12 items-center text-center">
+                <div className="lg:col-span-5" data-aos="fade-right">
+                  <h3 className="text-2xl md:text-4xl font-semibold text-slate-900 ">
                     Удобная работа и понятные шаги
                   </h3>
                   <p className="mt-3 text-sm md:text-base text-slate-600 leading-relaxed">
@@ -256,7 +268,7 @@ export default function Home() {
                   <div className="mt-6">
                     <Link
                       href="/request"
-                      className="inline-flex items-center justify-center rounded-full bg-[#dfffc5] px-6 py-3 text-sm font-semibold text-[#0b2f2d] hover:opacity-95"
+                   className="inline-flex items-center justify-center rounded-full bg-[#3b82f6] px-6 py-3 text-sm font-semibold text-white hover:opacity-95"
                     >
                       Work with us
                     </Link>
@@ -264,38 +276,22 @@ export default function Home() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="rounded-[28px] bg-[#dfffc5] p-6 md:p-10 border border-emerald-100">
+                  <div data-aos="fade-left" className="rounded-[28px] bg-[#e6f0ff] p-6 md:p-10 border border-blue-100">
                     <div className="aspect-[16/9] rounded-2xl bg-white/60 border border-white/70 relative overflow-hidden">
-                      {/* “иконки” внутри как в референсе */}
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="h-72 w-72 rounded-full border border-slate-200/70" />
+                      <Image
+                        src={hero}
+                        alt="hero"
+                        fill
+                        className="object-cover" // или object-contain если нельзя обрезать
+                        priority
+                        />
                       </div>
-
-                      <div className="absolute left-6 top-6 h-12 w-12 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center">
-                        ✦
-                      </div>
-                      <div className="absolute right-10 top-10 h-12 w-12 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center">
-                        ▦
-                      </div>
-                      <div className="absolute left-16 bottom-10 h-12 w-12 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center">
-                        ✓
-                      </div>
-                      <div className="absolute right-16 bottom-12 h-12 w-12 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center">
-                        ≋
-                      </div>
-
-                      <div className="absolute inset-x-0 bottom-4 text-center text-xs text-slate-500">
-                        (иллюстрация-плейсхолдер — можно заменить на svg/картинку)
-                      </div>
-                    </div>
                   </div>
                 </div>
               </div>
             </section>
-
-            {/* BIG CTA STRIP */}
-            <section className="bg-[#0b2f2d] px-5 md:px-10 py-12">
-              <div className="mx-auto max-w-4xl text-center">
+            <section className="bg-[#0b1f33] px-5 md:px-10 py-12">
+              <div className="mx-auto max-w-4xl text-center" data-aos="zoom-in">
                 <h3 className="text-2xl md:text-4xl font-semibold text-white">
                   От запроса до результата — за считанные дни
                 </h3>
@@ -305,18 +301,16 @@ export default function Home() {
                 <div className="mt-7">
                   <Link
                     href="/request"
-                    className="inline-flex items-center justify-center rounded-full bg-[#dfffc5] px-7 py-3 text-sm font-semibold text-[#0b2f2d] hover:opacity-95"
+                   className="inline-flex items-center justify-center rounded-full bg-[#3b82f6] px-7 py-3 text-sm font-semibold text-white hover:opacity-95"
                   >
                     Work with us
                   </Link>
                 </div>
               </div>
             </section>
-
-            {/* FOOTER */}
-            <footer className="bg-[#0a0f12] text-white px-5 md:px-10 py-12">
+            <footer className="bg-[#0b1f33] text-white px-5 md:px-10 py-12">
               <div className="grid gap-10 md:grid-cols-12">
-                <div className="md:col-span-4">
+                <div className="md:col-span-4" data-aos="fade-up">
                   <div className="text-lg font-semibold">Aspire Consult Kazakhstan</div>
                   <p className="mt-3 text-sm text-white/70 leading-relaxed">
                     Юридические и бухгалтерские услуги для малого и среднего бизнеса.
@@ -328,7 +322,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="md:col-span-2">
+                <div className="md:col-span-2" data-aos="fade-up">
                   <div className="text-sm font-semibold">Company</div>
                   <div className="mt-4 space-y-2 text-sm text-white/70">
                     <Link href="/about" className="block hover:text-white">
@@ -343,7 +337,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="md:col-span-3">
+                <div className="md:col-span-3" data-aos="fade-up">
                   <div className="text-sm font-semibold">Services</div>
                   <div className="mt-4 space-y-2 text-sm text-white/70">
                     <div>Legal Consulting</div>
@@ -353,7 +347,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="md:col-span-3">
+                <div className="md:col-span-3" data-aos="fade-up">
                   <div className="text-sm font-semibold">Get in touch</div>
                   <div className="mt-4 flex gap-3">
                     <a
@@ -381,9 +375,9 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="mt-10 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/50">
-                <div>© {new Date().getFullYear()} Aspire Consult Kazakhstan. All rights reserved.</div>
-                <div className="flex gap-4">
+              <div  className="mt-10 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/50">
+                <div data-aos="fade-up">© {new Date().getFullYear()} Aspire Consult Kazakhstan. All rights reserved.</div>
+                <div data-aos="fade-up" className="flex gap-4">
                   <Link href="#" className="hover:text-white/80">
                     Terms & Conditions
                   </Link>

@@ -1,3 +1,4 @@
+
 import "./globals.css";
 import Header from "@/components/Header";
 
@@ -13,7 +14,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ru">
-      <body>
+      <body className="overflow-x-hidden">
         <Header />
         {children}
       </body>

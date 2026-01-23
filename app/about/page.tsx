@@ -85,19 +85,17 @@ export default function AboutPage() {
     <main
       className="min-h-screen bg-[#eef2f3]"
       style={{
-        ["--brand-dark" as any]: "#0b2f2d",
-        ["--brand-mint" as any]: "#dfffc5",
-      }}
+  ["--brand-dark" as any]: "#0b1f33",
+  ["--brand-mint" as any]: "#e6f0ff",
+}}
     >
-
-          <div className="rounded-[24px] bg-[#f7faf9] border border-slate-200 overflow-hidden shadow-sm">
-            {/* HERO BANNER (другой дизайн, ближе к референсу “картинка+текст слева”) */}
+          <div className="bg-[#f7faf9] border border-slate-200 overflow-hidden shadow-sm">
             <section className="relative">
               <div
                 className="relative min-h-[360px] md:min-h-[420px] px-5 md:px-10 py-10 md:py-14 overflow-hidden"
                 style={{
                   background:
-                    "linear-gradient(180deg, rgba(11,47,45,0.12), rgba(11,47,45,0.02)), radial-gradient(90% 90% at 20% 10%, rgba(223,255,197,0.55), transparent 60%), radial-gradient(80% 80% at 80% 20%, rgba(11,47,45,0.22), transparent 60%)",
+  "linear-gradient(180deg, rgba(11,31,51,0.12), rgba(11,31,51,0.02)), radial-gradient(90% 90% at 20% 10%, rgba(230,240,255,0.90), transparent 60%), radial-gradient(80% 80% at 80% 20%, rgba(11,31,51,0.22), transparent 60%)",
                 }}
               >
                 <div className="mx-auto max-w-6xl">
@@ -135,8 +133,6 @@ export default function AboutPage() {
                         </Link>
                       </div>
                     </div>
-
-                    {/* круглая кнопка-акцент как в референсе */}
                     <div className="lg:col-span-5 flex lg:justify-end">
                       <div className="w-full max-w-md">
                         <div className="rounded-[26px] border border-slate-200 bg-white/70 backdrop-blur p-6 shadow-sm">
@@ -164,7 +160,7 @@ export default function AboutPage() {
 
                           <Link
                             href="/request"
-                            className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:opacity-95"
+                          className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-[var(--brand-dark)] px-4 py-3 text-sm font-semibold text-white hover:opacity-95"
                           >
                             Перейти к форме
                           </Link>
@@ -177,7 +173,6 @@ export default function AboutPage() {
                     </div>
                   </div>
 
-                  {/* снизу — полоса статистики (другой ритм, но в твоей палитре) */}
                   <div className="mt-10 grid gap-4 md:grid-cols-12">
                     <div className="md:col-span-4">
                       <Stat
@@ -208,7 +203,6 @@ export default function AboutPage() {
               </div>
             </section>
 
-            {/* ABOUT 2-COLUMNS (как реф: текст + форма/блок справа) */}
             <section className="px-5 md:px-10 py-12 md:py-16">
               <div className="mx-auto max-w-6xl">
                 <div className="text-center">
@@ -231,7 +225,7 @@ export default function AboutPage() {
                       </p>
 
                       <div className="mt-6 grid gap-4 md:grid-cols-2">
-                        <div className="rounded-2xl bg-[#f3f7f6] p-5">
+                        <div className="rounded-2xl bg-[#f1f6ff] p-5">
                           <div className="font-semibold text-slate-900">Практичность</div>
                           <div className="mt-2 text-sm text-slate-600">
                             Предлагаем решения, которые реально внедрить в процесс.
@@ -297,7 +291,6 @@ export default function AboutPage() {
               </div>
             </section>
 
-            {/* MISSION (тёмная секция как Home, но с “help …” списком как в реф) */}
             <section className="bg-[var(--brand-dark)] px-5 md:px-10 py-12 md:py-16">
               <div className="mx-auto max-w-6xl grid gap-10 lg:grid-cols-12 items-start">
                 <div className="lg:col-span-5">
@@ -349,7 +342,6 @@ export default function AboutPage() {
               </div>
             </section>
 
-            {/* VALUES (светлая, плитки) */}
             <section className="px-5 md:px-10 py-12 md:py-16 bg-[#f7faf9]">
               <div className="mx-auto max-w-6xl">
                 <div className="flex items-end justify-between gap-6 flex-wrap">
@@ -363,7 +355,7 @@ export default function AboutPage() {
                   </div>
                   <Link
                     href="/services"
-                    className="inline-flex items-center justify-center rounded-full bg-[var(--brand-mint)] px-6 py-3 text-sm font-semibold text-[var(--brand-dark)] hover:opacity-95"
+                   className="inline-flex items-center justify-center rounded-full bg-[#3b82f6] px-6 py-3 text-sm font-semibold text-white hover:opacity-95"
                   >
                     Посмотреть услуги
                   </Link>
@@ -390,7 +382,6 @@ export default function AboutPage() {
               </div>
             </section>
 
-            {/* CTA STRIP (как Home, но другой текст) */}
             <section className="bg-[var(--brand-dark)] px-5 md:px-10 py-12">
               <div className="mx-auto max-w-4xl text-center">
                 <h3 className="text-2xl md:text-4xl font-semibold text-white">
@@ -402,7 +393,7 @@ export default function AboutPage() {
                 <div className="mt-7">
                   <Link
                     href="/request"
-                    className="inline-flex items-center justify-center rounded-full bg-[var(--brand-mint)] px-7 py-3 text-sm font-semibold text-[var(--brand-dark)] hover:opacity-95"
+                  className="inline-flex items-center justify-center rounded-full bg-[#3b82f6] px-7 py-3 text-sm font-semibold text-white hover:opacity-95"
                   >
                     Получить консультацию
                   </Link>
@@ -410,8 +401,7 @@ export default function AboutPage() {
               </div>
             </section>
 
-            {/* FOOTER (как Home) */}
-            <footer className="bg-[#0a0f12] text-white px-5 md:px-10 py-12">
+            <footer className="bg-[var(--brand-dark)] text-white px-5 md:px-10 py-12">
               <div className="grid gap-10 md:grid-cols-12">
                 <div className="md:col-span-4">
                   <div className="text-lg font-semibold">Aspire Consult Kazakhstan</div>

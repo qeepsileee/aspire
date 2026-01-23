@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-
+import logo from '@/public/logo.svg'
+import Image from 'next/image';
 function cn(...c: Array<string | false | undefined>) {
   return c.filter(Boolean).join(' ');
 }
@@ -18,13 +19,9 @@ const NAV = [
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-
-  // Закрываем меню при смене маршрута
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
-
-  // Блокируем скролл когда моб. меню открыто
   useEffect(() => {
     const prev = document.body.style.overflow;
     if (open) document.body.style.overflow = 'hidden';
@@ -32,26 +29,25 @@ export default function Header() {
       document.body.style.overflow = prev;
     };
   }, [open]);
-
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur">
-      <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <div className="flex h-16 items-center justify-between gap-4">
+      <div className="mx-auto min-w-screen px-4 md:px-6">
+        <div className="flex h-16  items-center justify-between md:justify-around">
           {/* Logo */}
           <Link
             href="/"
             className="flex items-center gap-2 font-semibold tracking-tight text-slate-900"
             aria-label="Aspire Consult Kazakhstan"
           >
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm">
-              A
-            </span>
+           <Image
+           src={logo}
+           alt='logo'
+           width={64}
+           height={64}/>
             <span className="hidden sm:block">Aspire Consult Kazakhstan</span>
             <span className="sm:hidden">Aspire</span>
           </Link>
-
-          {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden md:flex items-center  gap-1">
             {NAV.map((x) => {
               const active = pathname === x.href;
               return (
@@ -70,18 +66,6 @@ export default function Header() {
               );
             })}
           </nav>
-
-          {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-2">
-            <Link
-              href="/request"
-              className="inline-flex items-center justify-center rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:opacity-95 active:opacity-90"
-            >
-              Консультация
-            </Link>
-          </div>
-
-          {/* Mobile burger */}
           <button
             type="button"
             aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
@@ -113,22 +97,17 @@ export default function Header() {
           </button>
         </div>
       </div>
-
-      {/* Mobile menu */}
       <div
         className={cn(
           'md:hidden',
           open ? 'block' : 'hidden'
         )}
       >
-        {/* backdrop */}
         <button
           aria-label="Закрыть меню"
           onClick={() => setOpen(false)}
           className="fixed inset-0 z-40 bg-black/20"
         />
-
-        {/* panel */}
         <div className="fixed left-0 right-0 top-16 z-50 border-b border-slate-200 bg-white shadow-lg">
           <div className="mx-auto max-w-6xl px-4 py-4">
             <div className="grid gap-2">
