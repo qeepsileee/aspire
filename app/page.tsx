@@ -374,7 +374,6 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-
               <div  className="mt-10 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/50">
                 <div data-aos="fade-up">© {new Date().getFullYear()} Aspire Consult Kazakhstan. All rights reserved.</div>
                 <div data-aos="fade-up" className="flex gap-4">
