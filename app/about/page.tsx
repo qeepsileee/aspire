@@ -1,5 +1,7 @@
-// app/about/page.tsx
+'use client'
+import Footer from "@/components/Footer";
 import Link from "next/link";
+import { useLang } from '@/app/lib/useLang';
 
 function cn(...c: Array<string | false | undefined>) {
   return c.filter(Boolean).join(" ");
@@ -26,7 +28,7 @@ function Stat({
   const sub = tone === "dark" ? "text-white/70" : "text-slate-600";
 
   return (
-    <div className={cn("rounded-[26px] p-6 shadow-sm", cls)}>
+    <div className={cn("rounded-[26px] p-6 shadow-sm", cls)} data-aos="flip-left">
       {big ? <div className="text-3xl font-semibold">{big}</div> : null}
       <div className="mt-3 text-sm">
         <div className="font-semibold">{title}</div>
@@ -73,7 +75,7 @@ function ValueCard({
   desc: string;
 }) {
   return (
-    <div className="rounded-[22px] border border-slate-200 bg-white p-5 shadow-sm">
+    <div data-aos="flip-right" className="rounded-[22px] border border-slate-200 bg-white p-5 shadow-sm">
       <div className="text-sm font-semibold text-slate-900">{title}</div>
       <div className="mt-2 text-sm leading-relaxed text-slate-600">{desc}</div>
     </div>
@@ -81,6 +83,8 @@ function ValueCard({
 }
 
 export default function AboutPage() {
+  const { t } = useLang();
+
   return (
     <main
       className="min-h-screen bg-[#eef2f3]"
@@ -101,69 +105,54 @@ export default function AboutPage() {
                 <div className="mx-auto max-w-6xl">
                   <div className="grid gap-8 lg:grid-cols-12 items-end">
                     <div className="lg:col-span-7">
-                      <div className="inline-flex items-center gap-3 rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-xs font-semibold text-slate-700">
-                        <span className="h-2 w-2 rounded-full bg-[var(--brand-dark)]" />
-                        ABOUT
-                      </div>
-
-                      <h1 className="mt-5 text-3xl md:text-6xl font-semibold tracking-tight text-slate-900">
-                        Aspire Consult Kazakhstan —{" "}
-                        <span className="text-[var(--brand-dark)]">
-                          сопровождение бизнеса
-                        </span>
+    
+                      <h1 data-aos="fade-right" className="mt-5 text-3xl md:text-6xl font-semibold tracking-tight text-slate-900">
+                        {t('about.heroTitleA')}{' '}
+                         <span className="text-[var(--brand-dark)]">{t('about.heroTitleB')}</span>
                       </h1>
 
-                      <p className="mt-4 text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl">
-                        Мы помогаем компаниям решать юридические и бухгалтерские задачи
-                        спокойно и прозрачно: фиксируем шаги, сроки и результат — без лишней бюрократии.
+                      <p data-aos="fade-right" className="mt-4 text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl">
+                     {t('about.heroDesc')}
                       </p>
 
-                      <div className="mt-7 flex flex-col sm:flex-row gap-3">
+                      <div data-aos="fade-right" className="mt-7 flex flex-col sm:flex-row gap-3">
                         <Link
                           href="/request"
                           className="inline-flex items-center justify-center rounded-full bg-[var(--brand-dark)] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:opacity-95 active:opacity-90"
                         >
-                          Получить консультацию
+                          {t('about.heroBtnConsult')}
                         </Link>
                         <Link
                           href="/services"
                           className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50"
                         >
-                          Смотреть услуги
+                          {t('about.heroBtnServices')}
                         </Link>
                       </div>
                     </div>
                     <div className="lg:col-span-5 flex lg:justify-end">
-                      <div className="w-full max-w-md">
+                      <div data-aos="fade-left" className="w-full max-w-md">
                         <div className="rounded-[26px] border border-slate-200 bg-white/70 backdrop-blur p-6 shadow-sm">
                           <div className="flex items-center justify-between">
                             <div className="text-sm font-semibold text-slate-900">
-                              Быстрый запрос
+                              {t('about.quickTitle')}
                             </div>
-                            <div className="h-12 w-12 rounded-full bg-[var(--brand-mint)] text-[var(--brand-dark)] flex items-center justify-center text-xl font-semibold shadow-sm">
-                              →
-                            </div>
+                            
                           </div>
 
                           <p className="mt-2 text-sm text-slate-600">
-                            Оставьте контакты — уточним задачу и предложим следующий шаг.
+                           {t('about.quickDesc')}
                           </p>
 
                           <div className="mt-5 grid gap-3">
-                            <MiniInput label="Имя" />
-                            <MiniInput label="Телефон / Email" />
+                            <MiniInput label={t('about.quickName')} />
+                            <MiniInput label={t('about.quickContact')} />
                             <div className="grid grid-cols-2 gap-3">
-                              <MiniInput label="Компания" />
-                              <MiniInput label="Должность" />
+                              <MiniInput label={t('about.quickCompany')} />
+                              <MiniInput label={t('about.quickRole')}/>
                             </div>
                           </div>
 
-                          <Link
-                            href="/request"
-                          className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-[var(--brand-dark)] px-4 py-3 text-sm font-semibold text-white hover:opacity-95"
-                          >
-                            Перейти к форме
-                          </Link>
 
                           <div className="mt-3 text-xs text-slate-500">
                             Данные обрабатываются конфиденциально.
@@ -175,168 +164,137 @@ export default function AboutPage() {
 
                   <div className="mt-10 grid gap-4 md:grid-cols-12">
                     <div className="md:col-span-4">
-                      <Stat
-                        tone="dark"
-                        big="6+"
-                        title="Лет практики"
-                        subtitle="в юридическом и фин. сопровождении"
-                      />
+                  <Stat tone="dark" big={t('about.stats1Big')} title={t('about.stats1Title')} subtitle={t('about.stats1Sub')} />
                     </div>
                     <div className="md:col-span-4">
-                      <Stat
-                        tone="mint"
-                        big="100+"
-                        title="Клиентов"
-                        subtitle="малый и средний бизнес"
-                      />
+  <Stat tone="mint" big={t('about.stats2Big')} title={t('about.stats2Title')} subtitle={t('about.stats2Sub')} />
                     </div>
                     <div className="md:col-span-4">
-                      <Stat
-                        tone="light"
-                        big="1–2 дня"
-                        title="Первые результаты"
-                        subtitle="оценка кейса и план действий"
-                      />
+                     <Stat tone="light" big={t('about.stats3Big')} title={t('about.stats3Title')} subtitle={t('about.stats3Sub')} />
                     </div>
                   </div>
                 </div>
               </div>
             </section>
 
-            <section className="px-5 md:px-10 py-12 md:py-16">
-              <div className="mx-auto max-w-6xl">
-                <div className="text-center">
-                  <div className="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900">
-                    ABOUT
-                  </div>
-                  <div className="mt-3 mx-auto h-[2px] w-20 bg-[var(--brand-mint)]" />
-                </div>
+           <section className="px-5 md:px-10 py-12 md:py-16">
+  <div className="mx-auto max-w-6xl">
+    <div className="text-center">
+      <div data-aos="fade-down" className="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900">
+        {t('about.blockAboutTitle')}
+      </div>
+      <div className="mt-3 mx-auto h-[2px] w-20 bg-[var(--brand-mint)]" />
+    </div>
 
-                <div className="mt-10 grid gap-8 lg:grid-cols-12 items-start">
-                  <div className="lg:col-span-7">
-                    <div className="rounded-[26px] border border-slate-200 bg-white p-7 shadow-sm">
-                      <div className="text-sm font-semibold text-slate-900">
-                        Кто мы
-                      </div>
-                      <p className="mt-3 text-sm md:text-base leading-relaxed text-slate-600">
-                        Aspire Consult Kazakhstan — команда, которая помогает бизнесу закрывать
-                        юридические и бухгалтерские задачи “под ключ”: договоры, консультации,
-                        сопровождение сделок, учёт и отчётность.
-                      </p>
+    <div className="mt-10 grid gap-8 lg:grid-cols-12 items-stretch">
+      <div className="lg:col-span-7">
+        <div className="rounded-[26px] border border-slate-200 bg-white p-7 shadow-sm h-full">
+          <p data-aos="fade-right" className="mt-3 text-sm md:text-base leading-relaxed text-slate-600">
+         {t('about.blockAboutText')}
+          </p>
 
-                      <div className="mt-6 grid gap-4 md:grid-cols-2">
-                        <div className="rounded-2xl bg-[#f1f6ff] p-5">
-                          <div className="font-semibold text-slate-900">Практичность</div>
-                          <div className="mt-2 text-sm text-slate-600">
-                            Предлагаем решения, которые реально внедрить в процесс.
-                          </div>
-                        </div>
-                        <div className="rounded-2xl bg-[#f3f7f6] p-5">
-                          <div className="font-semibold text-slate-900">Прозрачность</div>
-                          <div className="mt-2 text-sm text-slate-600">
-                            Сразу фиксируем объём работ, сроки и формат коммуникации.
-                          </div>
-                        </div>
-                        <div className="rounded-2xl bg-[#f3f7f6] p-5">
-                          <div className="font-semibold text-slate-900">Контроль рисков</div>
-                          <div className="mt-2 text-sm text-slate-600">
-                            Проверяем последствия до подписаний и оплат.
-                          </div>
-                        </div>
-                        <div className="rounded-2xl bg-[#f3f7f6] p-5">
-                          <div className="font-semibold text-slate-900">Деловой стиль</div>
-                          <div className="mt-2 text-sm text-slate-600">
-                            Минимум “воды”, максимум ясности и результата.
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="lg:col-span-5">
-                    <div className="rounded-[26px] border border-slate-200 bg-white p-7 shadow-sm">
-                      <div className="text-sm font-semibold text-slate-900">
-                        Для запросов — заполните форму
-                      </div>
-                      <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                        Мы свяжемся, уточним задачу и предложим план действий.
-                      </p>
-
-                      <div className="mt-6 grid gap-4">
-                        <MiniInput label="Name" />
-                        <MiniInput label="Position" />
-                        <MiniInput label="Email" />
-                        <MiniInput label="Firm" />
-                        <MiniInput label="Phone (optional)" />
-                        <MiniInput label="Message" />
-                      </div>
-
-                      <div className="mt-6 flex gap-3">
-                        <Link
-                          href="/request"
-                          className="inline-flex flex-1 items-center justify-center rounded-xl bg-[var(--brand-dark)] px-4 py-3 text-sm font-semibold text-white hover:opacity-95"
-                        >
-                          Отправить
-                        </Link>
-                        <Link
-                          href="/contacts"
-                          className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50"
-                        >
-                          Контакты
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div data-aos="flip-left" className="rounded-2xl bg-[#f1f6ff] p-5">
+              <div className="font-semibold text-slate-900">{t('about.feature1Title')}</div>
+              <div className="mt-2 text-sm text-slate-600">{t('about.feature1Desc')}</div>
+            </div>
+            <div data-aos="flip-left" className="rounded-2xl bg-[#f1f6ff] p-5">
+              <div className="font-semibold text-slate-900">{t('about.feature2Title')}</div>
+              <div className="mt-2 text-sm text-slate-600">
+               {t('about.feature2Desc')}
               </div>
-            </section>
+            </div>
+
+            <div data-aos="flip-left" className="rounded-2xl bg-[#f1f6ff] p-5">
+              <div className="font-semibold text-slate-900">{t('about.feature3Title')}</div>
+              <div className="mt-2 text-sm text-slate-600">
+                {t('about.feature3Desc')}
+              </div>
+            </div>
+
+            <div data-aos="flip-left" className="rounded-2xl bg-[#f1f6ff] p-5">
+              <div className="font-semibold text-slate-900">{t('about.feature4Title')}</div>
+              <div className="mt-2 text-sm text-slate-600">
+                {t('about.feature4Desc')}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="lg:col-span-5">
+        <div
+          className="relative h-full rounded-[26px] border border-slate-200 p-8 md:p-10 shadow-sm overflow-hidden flex items-center"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(11,31,51,0.06), rgba(11,31,51,0.02)), radial-gradient(90% 90% at 20% 10%, rgba(230,240,255,0.95), transparent 60%), radial-gradient(80% 80% at 80% 20%, rgba(11,31,51,0.18), transparent 60%)",
+          }}
+        >
+          <div className="relative z-10">
+            <div data-aos="fade-left" className="text-xs font-semibold tracking-widest text-slate-500">
+              {t('about.whoKicker')}
+            </div>
+
+            <div data-aos="fade-left" className="mt-4 text-3xl md:text-5xl font-semibold tracking-tight text-slate-900">
+             {t('about.whoTitleA')}
+              <br />
+              <span className="text-[var(--brand-dark)]">
+               {t('about.whoTitleB')}
+              </span>
+            </div>
+
+            <p data-aos="fade-left" className="mt-4 text-sm md:text-base text-slate-600 leading-relaxed max-w-md">
+             {t('about.whoDesc')}
+            </p>
+
+            <div data-aos="fade-left" className="mt-6 inline-flex items-center rounded-full bg-[var(--brand-mint)] px-5 py-2 text-sm font-semibold text-[var(--brand-dark)]">
+              {t('about.whoBadge')}
+            </div>
+          </div>
+
+          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full border border-slate-200/60" />
+          <div className="absolute -left-20 -bottom-20 h-72 w-72 rounded-full border border-slate-200/50" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 
             <section className="bg-[var(--brand-dark)] px-5 md:px-10 py-12 md:py-16">
               <div className="mx-auto max-w-6xl grid gap-10 lg:grid-cols-12 items-start">
                 <div className="lg:col-span-5">
-                  <div className="text-3xl md:text-5xl font-semibold text-white">
-                    Mission
+                  <div data-aos="fade-right" className="text-3xl md:text-5xl font-semibold text-white">
+                    {t('about.missionTitle')}
                   </div>
                   <div className="mt-3 h-[2px] w-20 bg-[var(--brand-mint)]" />
-                  <p className="mt-5 text-sm md:text-base text-white/70 leading-relaxed">
-                    Наша миссия — сделать юридические и финансовые процессы предсказуемыми:
-                    меньше рисков, меньше хаоса, больше контроля и ясных шагов.
+                  <p data-aos="fade-right" className="mt-5 text-sm md:text-base text-white/70 leading-relaxed">
+                   {t('about.missionDesc')}
                   </p>
 
                   <div className="mt-8 rounded-[22px] border border-white/10 bg-white/5 p-6">
-                    <div className="text-sm font-semibold text-white">Фокус</div>
-                    <div className="mt-2 text-sm text-white/70">
-                      Документы, сроки, ответственность, результат.
+                    <div data-aos="fade-right" className="text-sm font-semibold text-white">{t('about.focusTitle')}</div>
+                    <div data-aos="fade-right" className="mt-2 text-sm text-white/70">
+                     {t('about.focusDesc')}
                     </div>
                   </div>
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="rounded-[26px] border border-white/10 bg-white/5 p-7">
+                  <div data-aos="flip-left" className="rounded-[26px] border border-white/10 bg-white/5 p-7">
                     <div className="grid gap-5 md:grid-cols-2">
-                      <Bullet
-                        title="help structure"
-                        desc="Наводим порядок в документах и правилах — чтобы процессы работали."
-                      />
-                      <Bullet
-                        title="help reduce risks"
-                        desc="Договоры, условия, ответственность — проверяем до того, как станет поздно."
-                      />
-                      <Bullet
-                        title="help save time"
-                        desc="Берём на себя рутину: подготовка, согласование, контроль этапов."
-                      />
-                      <Bullet
-                        title="help grow"
-                        desc="Сопровождаем изменения: партнёры, расширение, новые направления."
-                      />
+                      <Bullet title={t('about.bullet1Title')} desc={t('about.bullet1Desc')} />
+<Bullet title={t('about.bullet2Title')} desc={t('about.bullet2Desc')} />
+<Bullet title={t('about.bullet3Title')} desc={t('about.bullet3Desc')} />
+<Bullet title={t('about.bullet4Title')} desc={t('about.bullet4Desc')} />
+
                     </div>
                   </div>
 
                   <div className="mt-6 grid gap-4 md:grid-cols-3">
-                    <Stat tone="mint" big="24/7" title="Связь" subtitle="в рабочие часы быстро отвечаем" />
-                    <Stat tone="dark" big="SLA" title="Сроки" subtitle="фиксируем дедлайны" />
-                    <Stat tone="light" big="OK" title="План" subtitle="всегда есть следующий шаг" />
+                <Stat tone="mint" big={t('about.missionStat1Big')} title={t('about.missionStat1Title')} subtitle={t('about.missionStat1Sub')} />
+<Stat tone="dark" big={t('about.missionStat2Big')} title={t('about.missionStat2Title')} subtitle={t('about.missionStat2Sub')} />
+<Stat tone="light" big={t('about.missionStat3Big')} title={t('about.missionStat3Title')} subtitle={t('about.missionStat3Sub')} />
+
                   </div>
                 </div>
               </div>
@@ -346,142 +304,44 @@ export default function AboutPage() {
               <div className="mx-auto max-w-6xl">
                 <div className="flex items-end justify-between gap-6 flex-wrap">
                   <div>
-                    <div className="text-2xl md:text-4xl font-semibold text-slate-900">
-                      Наши ценности
+                    <div data-aos="fade-left" className="text-2xl md:text-4xl font-semibold text-slate-900">
+                      {t('about.valuesTitle')}
                     </div>
-                    <p className="mt-3 text-sm md:text-base text-slate-600 max-w-2xl">
-                      Чтобы клиенту было спокойно: мы показываем процесс, держим сроки и делаем результат понятным.
+                    <p data-aos="fade-left" className="mt-3 text-sm md:text-base text-slate-600 max-w-2xl">
+                     {t('about.valuesDesc')}
                     </p>
                   </div>
-                  <Link
-                    href="/services"
-                   className="inline-flex items-center justify-center rounded-full bg-[#3b82f6] px-6 py-3 text-sm font-semibold text-white hover:opacity-95"
-                  >
-                    Посмотреть услуги
-                  </Link>
+           
                 </div>
 
                 <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-                  <ValueCard
-                    title="Прозрачность"
-                    desc="План работ, этапы и согласования — без сюрпризов."
-                  />
-                  <ValueCard
-                    title="Ответственность"
-                    desc="Берём обязательства и доводим до результата."
-                  />
-                  <ValueCard
-                    title="Конфиденциальность"
-                    desc="Аккуратно работаем с данными и документами."
-                  />
-                  <ValueCard
-                    title="Партнёрство"
-                    desc="Смотрим на задачу глазами бизнеса, а не “по шаблону”."
-                  />
+                 <ValueCard title={t('about.value1Title')} desc={t('about.value1Desc')} />
+                 <ValueCard title={t('about.value2Title')} desc={t('about.value2Desc')} />
+                 <ValueCard title={t('about.value3Title')} desc={t('about.value3Desc')} />
+                 <ValueCard title={t('about.value4Title')} desc={t('about.value4Desc')} />
                 </div>
               </div>
             </section>
 
             <section className="bg-[var(--brand-dark)] px-5 md:px-10 py-12">
               <div className="mx-auto max-w-4xl text-center">
-                <h3 className="text-2xl md:text-4xl font-semibold text-white">
-                  Обсудим задачу и дадим понятный план
+                <h3 data-aos="zoom-in" className="text-2xl md:text-4xl font-semibold text-white">
+                  {t('about.ctaTitle')}
                 </h3>
-                <p className="mt-3 text-sm md:text-base text-white/70">
-                  Опишите запрос — предложим формат работы, сроки и стоимость.
+                <p data-aos="zoom-in" className="mt-3 text-sm md:text-base text-white/70">
+              {t('about.ctaDesc')}
                 </p>
-                <div className="mt-7">
+                <div data-aos="zoom-in" className="mt-7">
                   <Link
                     href="/request"
                   className="inline-flex items-center justify-center rounded-full bg-[#3b82f6] px-7 py-3 text-sm font-semibold text-white hover:opacity-95"
                   >
-                    Получить консультацию
+                    {t('about.ctaBtn')}
                   </Link>
                 </div>
               </div>
             </section>
-
-            <footer className="bg-[var(--brand-dark)] text-white px-5 md:px-10 py-12">
-              <div className="grid gap-10 md:grid-cols-12">
-                <div className="md:col-span-4">
-                  <div className="text-lg font-semibold">Aspire Consult Kazakhstan</div>
-                  <p className="mt-3 text-sm text-white/70 leading-relaxed">
-                    Юридические и бухгалтерские услуги для малого и среднего бизнеса.
-                    Свяжитесь с нами — расскажем подробнее.
-                  </p>
-                  <div className="mt-5 text-sm text-white/70">
-                    <div>hello@aspireconsult.kz</div>
-                    <div className="mt-1">Алматы, Казахстан</div>
-                  </div>
-                </div>
-
-                <div className="md:col-span-2">
-                  <div className="text-sm font-semibold">Company</div>
-                  <div className="mt-4 space-y-2 text-sm text-white/70">
-                    <Link href="/about" className="block hover:text-white">
-                      About
-                    </Link>
-                    <Link href="/services" className="block hover:text-white">
-                      Services
-                    </Link>
-                    <Link href="/contacts" className="block hover:text-white">
-                      Contact
-                    </Link>
-                  </div>
-                </div>
-
-                <div className="md:col-span-3">
-                  <div className="text-sm font-semibold">Services</div>
-                  <div className="mt-4 space-y-2 text-sm text-white/70">
-                    <div>Legal Consulting</div>
-                    <div>Contracts</div>
-                    <div>Accounting</div>
-                    <div>Tax Consulting</div>
-                  </div>
-                </div>
-
-                <div className="md:col-span-3">
-                  <div className="text-sm font-semibold">Get in touch</div>
-                  <div className="mt-4 flex gap-3">
-                    <a
-                      href="#"
-                      className="h-10 w-10 rounded-full bg-white/10 border border-white/10 flex items-center justify-center hover:bg-white/15"
-                      aria-label="Instagram"
-                    >
-                      ◎
-                    </a>
-                    <a
-                      href="#"
-                      className="h-10 w-10 rounded-full bg-white/10 border border-white/10 flex items-center justify-center hover:bg-white/15"
-                      aria-label="Telegram"
-                    >
-                      ✈
-                    </a>
-                    <a
-                      href="#"
-                      className="h-10 w-10 rounded-full bg-white/10 border border-white/10 flex items-center justify-center hover:bg-white/15"
-                      aria-label="WhatsApp"
-                    >
-                      ☎
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-10 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/50">
-                <div>
-                  © {new Date().getFullYear()} Aspire Consult Kazakhstan. All rights reserved.
-                </div>
-                <div className="flex gap-4">
-                  <Link href="#" className="hover:text-white/80">
-                    Terms & Conditions
-                  </Link>
-                  <Link href="#" className="hover:text-white/80">
-                    Privacy Policy
-                  </Link>
-                </div>
-              </div>
-            </footer>
+            <Footer year={2026}/>
       </div>
     </main>
   );

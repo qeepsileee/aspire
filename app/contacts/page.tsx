@@ -1,5 +1,7 @@
 'use client'
+import Footer from "@/components/Footer";
 import Link from "next/link";
+import { useLang } from '@/app/lib/useLang';
 
 function cn(...c: Array<string | false | undefined>) {
   return c.filter(Boolean).join(" ");
@@ -22,7 +24,7 @@ function Field({
     "mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-200";
 
   return (
-    <label className="block">
+    <label  className="block">
       <div className="text-xs font-medium text-slate-600">
         {label} {required ? <span className="text-rose-500">*</span> : null}
       </div>
@@ -58,6 +60,7 @@ function ContactChip({
   return (
     <a
       href={href}
+      data-aos="flip-right" 
       className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:bg-slate-50 transition"
     >
       <div className="flex items-start justify-between gap-4">
@@ -93,7 +96,7 @@ function Stat({
   const sub = tone === "dark" ? "text-white/70" : "text-slate-600";
 
   return (
-    <div className={cn("rounded-[26px] p-6 shadow-sm", cls)}>
+    <div data-aos="flip-right" className={cn("rounded-[26px] p-6 shadow-sm", cls)}>
       <div className="text-3xl font-semibold">{big}</div>
       <div className="mt-3 text-sm">
         <div className="font-semibold">{title}</div>
@@ -104,6 +107,8 @@ function Stat({
 }
 
 export default function ContactsPage() {
+  const { t } = useLang();
+
   return (
     <main
       className="min-h-screen bg-[#eef2f3]"
@@ -123,20 +128,20 @@ export default function ContactsPage() {
           >
             <div className="max-w-3xl">
 
-              <h1 className="mt-5 text-3xl md:text-5xl font-semibold tracking-tight text-slate-900">
-                Связаться с Aspire Consult Kazakhstan —{" "}
-                <span className="text-[var(--brand-dark)]">быстро и удобно</span>
+              <h1 data-aos="zoom-in" className="mt-5 text-3xl md:text-5xl font-semibold tracking-tight text-slate-900">
+               {t('contacts.heroTitleA')}{' '}
+  <span className="text-[var(--brand-dark)]">{t('contacts.heroTitleB')}</span>
               </h1>
 
-              <p className="mt-4 text-sm md:text-base text-slate-600 leading-relaxed">
-                Напишите в мессенджер, отправьте письмо или оставьте заявку на консультацию —
-                мы уточним задачу и предложим следующий шаг.
+              <p data-aos="zoom-in" className="mt-4 text-sm md:text-base text-slate-600 leading-relaxed">
+              {t('contacts.heroDesc')}
               </p>
 
               <div className="mt-7 grid gap-4 md:grid-cols-3">
-                <Stat big="15–30 мин" title="Ответ" subtitle="в рабочее время" tone="mint" />
-                <Stat big="SLA" title="Сроки" subtitle="фиксируем дедлайны" tone="dark" />
-                <Stat big="1 шаг" title="План" subtitle="понятный следующий шаг" tone="light" />
+              <Stat big={t('contacts.stat1Big')} title={t('contacts.stat1Title')} subtitle={t('contacts.stat1Sub')} tone="mint" />
+<Stat big={t('contacts.stat2Big')} title={t('contacts.stat2Title')} subtitle={t('contacts.stat2Sub')} tone="dark" />
+<Stat big={t('contacts.stat3Big')} title={t('contacts.stat3Title')} subtitle={t('contacts.stat3Sub')} tone="light" />
+
               </div>
             </div>
           </section>
@@ -144,122 +149,90 @@ export default function ContactsPage() {
             <div className="grid gap-6 lg:grid-cols-12">
               <div className="lg:col-span-5">
                 <div className="rounded-[26px] border border-slate-200 bg-white p-7 shadow-sm">
-                  <div className="text-sm font-semibold text-slate-900">Мессенджеры и контакты</div>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                    Выберите удобный канал. (Ссылки-заглушки — подставьте реальные.)
-                  </p>
-
+                  <div className="text-sm font-semibold text-slate-900">{t('contacts.leftTitle')}</div>
                   <div className="mt-6 grid gap-4">
                     <ContactChip
-                      title="Telegram"
+                      title={t('contacts.telegramTitle')}
                       value="@aspire_consult_kz"
                       href="https://t.me/aspire_consult_kz"
                       icon="✈"
                     />
                     <ContactChip
-                      title="WhatsApp"
+                      title={t('contacts.whatsappTitle')}
                       value="+7 (777) 000-00-00"
                       href="https://wa.me/77770000000"
                       icon="☎"
                     />
                     <ContactChip
-                      title="Email"
+                      title={t('contacts.emailTitle')}
                       value="hello@aspireconsult.kz"
                       href="mailto:hello@aspireconsult.kz"
                       icon="✉"
                     />
                   </div>
 
-                  <div className="mt-6 rounded-2xl border border-slate-200 bg-[#f1f6ff] p-5">
-                    <div className="text-sm font-semibold text-slate-900">Адрес</div>
+                  <div data-aos="flip-right"  className="mt-6 rounded-2xl border border-slate-200 bg-[#f1f6ff] p-5">
+                    <div className="text-sm font-semibold text-slate-900">{t('contacts.addrTitle')}</div>
                     <div className="mt-2 text-sm text-slate-600">
-                      Алматы, Казахстан <span className="text-slate-400">(уточните офис/БЦ)</span>
+                     {t('contacts.addrLine1')}
                     </div>
                     <div className="mt-3 text-sm text-slate-600">
-                      График: Пн–Пт, 10:00–19:00 <span className="text-slate-400">(пример)</span>
+                      {t('contacts.addrLine2')}
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-6 rounded-[26px] border border-slate-200 bg-white p-7 shadow-sm">
-                  <div className="text-sm font-semibold text-slate-900">Заявка на консультацию</div>
+                <div data-aos="flip-right" className="mt-6 rounded-[26px] border border-slate-200 bg-white p-7 shadow-sm">
+                  <div className="text-sm font-semibold text-slate-900">{t('contacts.requestCardTitle')}</div>
                   <p className="mt-2 text-sm text-slate-600">
-                    Если хотите, сразу перейдите к полной форме заявки.
+                   {t('contacts.requestCardDesc')}
                   </p>
-
                   <Link
                     href="/request"
                     className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-[var(--brand-dark)] px-4 py-3 text-sm font-semibold text-white hover:opacity-95"
                   >
-                    Перейти к заявке
+                   {t('contacts.requestBtn')}
                   </Link>
-
                   <div className="mt-3 text-xs text-slate-500">
-                    Нажимая “Перейти к заявке”, вы соглашаетесь на обработку данных.
+                   {t('contacts.requestNote')}
                   </div>
                 </div>
               </div>
-
               <div className="lg:col-span-7">
-                <div className="rounded-[26px] border border-slate-200 bg-white p-7 shadow-sm">
+                <div data-aos="flip-right"  className="rounded-[26px] border border-slate-200 bg-white p-7 shadow-sm">
                   <div className="text-sm font-semibold text-slate-900">
-                    Форма для отправки письма
+                   {t('contacts.formTitle')}
                   </div>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                    Это фронтовая форма. Для реальной отправки подключите обработчик:
-                    API Route (Next.js) или внешнюю почту/CRM.
-                  </p>
-
                   <form
                     className="mt-6 grid gap-4"
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      alert("Форма отправлена (демо). Подключите API для реальной отправки.");
-                    }}
+                    onSubmit={(e)=>{ e.preventDefault(); alert(t('contacts.formDemoAlert')); }}
                   >
                     <div className="grid gap-4 md:grid-cols-2">
-                      <Field label="Имя" placeholder="Ваше имя" required />
-                      <Field label="Телефон" placeholder="+7 ..." />
+                      <Field label={t('contacts.fName')} placeholder={t('contacts.fNamePh')} required />
+                      <Field label={t('contacts.fPhone')} placeholder={t('contacts.fPhonePh')} />
                     </div>
-
-                    <Field label="Email" placeholder="name@example.com" type="email" required />
-                    <Field label="Тема" placeholder="Коротко о вопросе" required />
-                    <Field
-                      label="Сообщение"
-                      placeholder="Опишите задачу: что нужно, сроки, детали..."
-                      as="textarea"
-                      required
-                    />
-
-                    <div className="flex flex-col sm:flex-row gap-3 mt-2">
+                     <Field label={t('contacts.fEmail')} placeholder={t('contacts.fEmailPh')} type="email" required />
+                     <Field label={t('contacts.fSubject')} placeholder={t('contacts.fSubjectPh')} required />
+                     <Field label={t('contacts.fMsg')} placeholder={t('contacts.fMsgPh')} as="textarea" required />
+                    <div  className="flex flex-col sm:flex-row gap-3 mt-2">
                       <button
                         type="submit"
                         className="inline-flex items-center justify-center rounded-xl bg-[#3b82f6] px-5 py-3 text-sm font-semibold text-white hover:opacity-95"
                       >
-                        Отправить письмо
+                        {t('contacts.sendBtn')}
                       </button>
-
-                      <Link
-                        href="/request"
-                        className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50"
-                      >
-                        Или заявка на консультацию
-                      </Link>
                     </div>
-
                     <div className="mt-2 text-xs text-slate-500 leading-relaxed">
-                      Мы не передаём данные третьим лицам. Для продакшена добавьте reCAPTCHA/turnstile
-                      и серверную валидацию.
+                     {t('contacts.privacySmall')}
                     </div>
                   </form>
                 </div>
 
-                <div className="mt-6 rounded-[26px] bg-[var(--brand-dark)] text-white border border-white/10 p-7 shadow-sm">
-                  <div className="text-lg font-semibold">Нужен быстрый ответ?</div>
+                <div  data-aos="flip-right" className="mt-6 rounded-[26px] bg-[var(--brand-dark)] text-white border border-white/10 p-7 shadow-sm">
+                  <div className="text-lg font-semibold">{t('contacts.fastTitle')}</div>
                   <p className="mt-2 text-sm text-white/70">
-                    Напишите в Telegram или WhatsApp — уточним задачу и подскажем, с чего начать.
+               {t('contacts.fastDesc')}
                   </p>
-
                   <div className="mt-5 flex flex-col sm:flex-row gap-3">
                     <a
                       href="https://t.me/aspire_consult_kz"
@@ -282,111 +255,31 @@ export default function ContactsPage() {
                   </div>
 
                   <div className="mt-5 text-xs text-white/60">
-                    Рабочие часы: Пн–Пт, 10:00–19:00 (пример). Вне времени — ответим позже.
+                    {t('contacts.hoursNote')}
                   </div>
                 </div>
               </div>
             </div>
           </section>
           <section className="bg-[#0b1f33] px-6 md:px-10 py-12">
-            <div className="mx-auto max-w-4xl text-center">
+            <div data-aos="zoom-in" className="mx-auto max-w-4xl text-center">
               <h3 className="text-2xl md:text-4xl font-semibold text-white">
-                Обсудим задачу и дадим понятный план
+                {t('contacts.ctaTitle')}
               </h3>
               <p className="mt-3 text-sm md:text-base text-white/70">
-                Опишите запрос — предложим формат работы, сроки и стоимость.
+                {t('contacts.ctaDesc')}
               </p>
               <div className="mt-7">
                 <Link
                   href="/request"
                   className="inline-flex items-center justify-center rounded-full bg-[#3b82f6] px-7 py-3 text-sm font-semibold text-white hover:opacity-95"
                 >
-                  Получить консультацию
+                 {t('contacts.ctaBtn')}
                 </Link>
               </div>
             </div>
           </section>
-
-          {/* footer */}
-          <footer className="bg-[#0a0f12] text-white px-6 md:px-10 py-12">
-            <div className="grid gap-10 md:grid-cols-12">
-              <div className="md:col-span-4">
-                <div className="text-lg font-semibold">Aspire Consult Kazakhstan</div>
-                <p className="mt-3 text-sm text-white/70 leading-relaxed">
-                  Юридические и бухгалтерские услуги для малого и среднего бизнеса.
-                  Свяжитесь с нами — расскажем подробнее.
-                </p>
-                <div className="mt-5 text-sm text-white/70">
-                  <div>hello@aspireconsult.kz</div>
-                  <div className="mt-1">Алматы, Казахстан</div>
-                </div>
-              </div>
-
-              <div className="md:col-span-2">
-                <div className="text-sm font-semibold">Company</div>
-                <div className="mt-4 space-y-2 text-sm text-white/70">
-                  <Link href="/about" className="block hover:text-white">
-                    About
-                  </Link>
-                  <Link href="/services" className="block hover:text-white">
-                    Services
-                  </Link>
-                  <Link href="/contacts" className="block hover:text-white">
-                    Contact
-                  </Link>
-                </div>
-              </div>
-
-              <div className="md:col-span-3">
-                <div className="text-sm font-semibold">Services</div>
-                <div className="mt-4 space-y-2 text-sm text-white/70">
-                  <div>Legal Consulting</div>
-                  <div>Contracts</div>
-                  <div>Accounting</div>
-                  <div>Tax Consulting</div>
-                </div>
-              </div>
-
-              <div className="md:col-span-3">
-                <div className="text-sm font-semibold">Get in touch</div>
-                <div className="mt-4 flex gap-3">
-                  <a
-                    href="https://t.me/aspire_consult_kz"
-                    className="h-10 w-10 rounded-full bg-white/10 border border-white/10 flex items-center justify-center hover:bg-white/15"
-                    aria-label="Telegram"
-                  >
-                    ✈
-                  </a>
-                  <a
-                    href="https://wa.me/77770000000"
-                    className="h-10 w-10 rounded-full bg-white/10 border border-white/10 flex items-center justify-center hover:bg-white/15"
-                    aria-label="WhatsApp"
-                  >
-                    ☎
-                  </a>
-                  <a
-                    href="mailto:hello@aspireconsult.kz"
-                    className="h-10 w-10 rounded-full bg-white/10 border border-white/10 flex items-center justify-center hover:bg-white/15"
-                    aria-label="Email"
-                  >
-                    ✉
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-10 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/50">
-              <div>© {new Date().getFullYear()} Aspire Consult Kazakhstan. All rights reserved.</div>
-              <div className="flex gap-4">
-                <Link href="#" className="hover:text-white/80">
-                  Terms & Conditions
-                </Link>
-                <Link href="#" className="hover:text-white/80">
-                  Privacy Policy
-                </Link>
-              </div>
-            </div>
-          </footer>
+          <Footer year={2026}/>
         </div>
       </div>
     </main>

@@ -1,27 +1,46 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import logo from '@/public/logo.svg'
 import Image from 'next/image';
+import logo from '@/public/logo.svg';
+
+import LanguageModal from '@/components/LanguageModal';
+import { useLang, setLang as setLangLS } from '@/app/lib/useLang';
+import type { Lang } from '@/app/lib/dict';
+
 function cn(...c: Array<string | false | undefined>) {
   return c.filter(Boolean).join(' ');
 }
 
-const NAV = [
-  { href: '/', label: 'Главная' },
-  { href: '/services', label: 'Услуги' },
-  { href: '/about', label: 'О компании' },
-  { href: '/contacts', label: 'Контакты' },
-];
+function langBadge(l: Lang) {
+  if (l === 'ru') return 'RU';
+  if (l === 'kk') return 'KZ';
+  return 'EN';
+}
 
 export default function Header() {
   const pathname = usePathname();
+  const { lang, ready, t } = useLang();
+
   const [open, setOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+
+  const NAV = useMemo(
+    () => [
+      { href: '/', label: t('nav.home') },
+      { href: '/services', label: t('nav.services') },
+      { href: '/about', label: t('nav.about') },
+      { href: '/contacts', label: t('nav.contacts') },
+    ],
+    [t]
+  );
+
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
   useEffect(() => {
     const prev = document.body.style.overflow;
     if (open) document.body.style.overflow = 'hidden';
@@ -29,25 +48,24 @@ export default function Header() {
       document.body.style.overflow = prev;
     };
   }, [open]);
+
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur">
       <div className="mx-auto min-w-screen px-4 md:px-6">
-        <div className="flex h-16  items-center justify-between md:justify-around">
+        <div className="flex h-16 items-center justify-between md:justify-evenly">
           {/* Logo */}
           <Link
             href="/"
             className="flex items-center gap-2 font-semibold tracking-tight text-slate-900"
-            aria-label="Aspire Consult Kazakhstan"
+            aria-label={t('header.brandFull')}
           >
-           <Image
-           src={logo}
-           alt='logo'
-           width={64}
-           height={64}/>
-            <span className="hidden sm:block">Aspire Consult Kazakhstan</span>
-            <span className="sm:hidden">Aspire</span>
+            <Image src={logo} alt="logo" width={64} height={64} />
+            <span className="hidden sm:block">{t('header.brandFull')}</span>
+            <span className="sm:hidden">{t('header.brandShort')}</span>
           </Link>
-          <nav className="hidden md:flex items-center  gap-1">
+
+          {/* Desktop nav */}
+          <nav className="hidden md:flex items-center gap-1">
             {NAV.map((x) => {
               const active = pathname === x.href;
               return (
@@ -66,9 +84,21 @@ export default function Header() {
               );
             })}
           </nav>
+
+          {/* Desktop language */}
           <button
             type="button"
-            aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
+            onClick={() => setLangOpen(true)}
+            className="hidden md:inline-flex h-10 items-center justify-center rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-900 hover:bg-slate-50"
+            aria-label={t('header.langBtnAria')}
+          >
+            {ready ? langBadge(lang) : '—'}
+          </button>
+
+          {/* Mobile burger */}
+          <button
+            type="button"
+            aria-label={open ? 'Закрыть меню' : 'Открыть меню'} // можно тоже вынести в словарь, если хочешь
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
             className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white hover:bg-slate-50 active:bg-slate-100"
@@ -97,12 +127,9 @@ export default function Header() {
           </button>
         </div>
       </div>
-      <div
-        className={cn(
-          'md:hidden',
-          open ? 'block' : 'hidden'
-        )}
-      >
+
+      {/* Mobile nav */}
+      <div className={cn('md:hidden', open ? 'block' : 'hidden')}>
         <button
           aria-label="Закрыть меню"
           onClick={() => setOpen(false)}
@@ -119,9 +146,7 @@ export default function Header() {
                     href={x.href}
                     className={cn(
                       'rounded-xl px-4 py-3 text-sm font-medium transition',
-                      active
-                        ? 'bg-slate-900 text-white'
-                        : 'text-slate-800 hover:bg-slate-100'
+                      active ? 'bg-slate-900 text-white' : 'text-slate-800 hover:bg-slate-100'
                     )}
                   >
                     {x.label}
@@ -130,20 +155,32 @@ export default function Header() {
               })}
 
               <div className="pt-2">
-                <Link
-                  href="/request"
-                  className="inline-flex w-full items-center justify-center rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white shadow-sm hover:opacity-95 active:opacity-90"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    setLangOpen(true);
+                  }}
+                  className="inline-flex w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-50"
                 >
-                  Консультация
-                </Link>
-                <p className="mt-2 text-xs text-slate-500">
-                  Ответим и подскажем формат работы
-                </p>
+                  {t('header.langLabel')}: {ready ? langBadge(lang) : '—'}
+                </button>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Language modal */}
+      <LanguageModal
+        open={langOpen}
+        value={lang}
+        onClose={() => setLangOpen(false)}
+        onChange={(v) => {
+          setLangLS(v); // ✅ это обновит useLang через EVT
+          setLangOpen(false);
+        }}
+      />
     </header>
   );
 }
