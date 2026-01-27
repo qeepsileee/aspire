@@ -82,7 +82,7 @@ function ServiceCard({ s }: { s: Service }) {
 
       <div className="mt-6 flex flex-col sm:flex-row gap-3">
         <Link
-          href="/request"
+         href="/contacts"
           className="inline-flex flex-1 items-center justify-center rounded-xl bg-[var(--brand-dark)] px-4 py-3 text-sm font-semibold text-white hover:opacity-95"
         >
           {t('serviceCards.btnRequest')}
@@ -136,7 +136,6 @@ const legal: Service[] = [
       title: t('serviceCards.legal.l1.formatTitle'),
       items: t('serviceCards.legal.l1.items'),
     },
-    etaNote: t('serviceCards.legal.l1.eta'),
     priceNote: t('serviceCards.legal.l1.price'),
   },
   {
@@ -253,7 +252,7 @@ const accounting: Service[] = [
 
               <div className="mt-7 flex flex-col sm:flex-row gap-3">
                 <Link
-                  href="/request"
+                  href="/contacts"
                   className="inline-flex items-center justify-center rounded-full bg-[#3b82f6] px-6 py-3 text-sm font-semibold text-white hover:opacity-95"
                 >
                   {t('serviceCards.btnRequest')}
@@ -308,7 +307,7 @@ const accounting: Service[] = [
 
                 <div data-aos="zoom-in-right" className="mt-6 flex flex-col sm:flex-row gap-3">
                   <Link
-                    href="/request"
+                    href="/contacts"
                     className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[var(--brand-dark)] hover:bg-slate-100"
                   >
                     {t('services.howBtnRequest')}
@@ -322,8 +321,8 @@ const accounting: Service[] = [
                 </div>
               </div>
 
-              <div className="lg:col-span-7">
-                <div className="rounded-[26px] border border-white/10 bg-white/5 p-7">
+              <div className="lg:col-span-7 ">
+                <div className="rounded-[26px]  border border-white/10 bg-white/5 p-7">
                   <div className="grid gap-4 md:grid-cols-2">
                    {[
   { t: t('services.steps.s1t'), d: t('services.steps.s1d') },
@@ -331,32 +330,11 @@ const accounting: Service[] = [
   { t: t('services.steps.s3t'), d: t('services.steps.s3d') },
   { t: t('services.steps.s4t'), d: t('services.steps.s4d') },
 ].map((x, i) => (
-                      <div data-aos="flip-up" key={i} className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                      <div data-aos="flip-up"  key={i} className=" rounded-2xl border border-white/10 bg-white/5 p-5">
                         <div className="text-sm font-semibold text-white">{x.t}</div>
                         <div className="mt-2 text-sm text-white/70 leading-relaxed">{x.d}</div>
                       </div>
                     ))}
-                  </div>
-                </div>
-
-                <div className="mt-6 grid gap-4 md:grid-cols-3">
-                  <div data-aos="flip-up" className="rounded-[22px] bg-[var(--brand-mint)] p-6 text-[var(--brand-dark)] shadow-sm">
-                    <div className="text-2xl font-semibold">{t('services.badges.b1t')}</div>
-                    <div className="mt-2 text-sm">
-                     {t('services.badges.b1d')}
-                    </div>
-                  </div>
-                  <div data-aos="flip-up" className="rounded-[22px] bg-white/10 border border-white/10 p-6 text-white shadow-sm">
-                    <div className="text-2xl font-semibold">{t('services.badges.b2t')}</div>
-                    <div className="mt-2 text-sm text-white/70">
-                     {t('services.badges.b2d')}
-                    </div>
-                  </div>
-                  <div data-aos="flip-up" className="rounded-[22px] bg-white/10 border border-white/10 p-6 text-white shadow-sm">
-                    <div className="text-2xl font-semibold">{t('services.badges.b3t')}</div>
-                    <div className="mt-2 text-sm text-white/70">
-                      {t('services.badges.b3d')}
-                    </div>
                   </div>
                 </div>
               </div>

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
-import logo from '@/public/logo.svg';
+import logo from '@/public/logo.png';
 
 import LanguageModal from '@/components/LanguageModal';
 import { useLang, setLang as setLangLS } from '@/app/lib/useLang';
@@ -50,7 +50,7 @@ export default function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-slate-200  bg-white">
       <div className="mx-auto min-w-screen px-4 md:px-6">
         <div className="flex h-16 items-center justify-between md:justify-evenly">
           {/* Logo */}

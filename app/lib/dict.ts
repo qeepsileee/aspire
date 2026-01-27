@@ -17,7 +17,7 @@ footer: {
     en: 'Legal and accounting services for small and medium-sized businesses. Contact us — we’ll be happy to tell you more.',
   },
 
-  email: { ru: 'hello@aspireconsult.kz', kk: 'hello@aspireconsult.kz', en: 'hello@aspireconsult.kz' },
+  email: { ru: 'aspirekaz@gmail.com', kk: ' aspirekaz@gmail.com', en: 'aspirekaz@gmail.com' },
   location: { ru: 'Алматы, Казахстан', kk: 'Алматы, Қазақстан', en: 'Almaty, Kazakhstan' },
 
   companyTitle: { ru: 'Компания', kk: 'Компания', en: 'Company' },
@@ -54,61 +54,82 @@ services: {
     en: 'legal and accounting',
   },
   heroDesc: {
-    ru: 'Закрываем задачи “под ключ”: консультации, договоры, сопровождение, учёт и отчётность. На старте уточняем вводные, фиксируем план, сроки и результат.',
-    kk: 'Міндеттерді “толық” жабамыз: кеңес беру, шарттар, сүйемелдеу, есеп және есептілік. Басында енгізілімді нақтылап, жоспарды, мерзімді және нәтижені бекітеміз.',
-    en: 'We deliver end-to-end: consulting, contracts, support, bookkeeping, and reporting. We clarify inputs upfront and lock the plan, timeline, and expected outcome.',
+     ru: 'Фиксируем план, сроки и предоставляем результат.',
+  kk: 'Жоспарды, мерзімдерді бекітіп, нәтижені ұсынамыз.',
+  en: 'We confirm the plan, timelines, and deliver the result.',
   },
   btnConsult: { ru: 'Получить консультацию', kk: 'Кеңес алу', en: 'Get a consultation' },
   btnContact: { ru: 'Связаться', kk: 'Байланысу', en: 'Contact' },
 
   legalTitle: { ru: 'Юридические услуги', kk: 'Заңгерлік қызметтер', en: 'Legal services' },
   legalSub: {
-    ru: 'Консультации, договоры, корпоративные вопросы и сопровождение сделок — с понятными шагами и контролем рисков.',
-    kk: 'Кеңес беру, шарттар, корпоративтік мәселелер және мәмілелерді сүйемелдеу — түсінікті қадамдар және тәуекелді бақылаумен.',
-    en: 'Consulting, contracts, corporate matters, and deal support — with clear steps and risk control.',
+    ru: 'Профессиональные консультации, подготовка и правовая экспертиза договоров, сопровождение корпоративных вопросов и комплексное сопровождение сделок. Обеспечиваем структурированный подход, высокий уровень правовой защиты и системный контроль рисков.',
+    kk: 'Кәсіби кеңес беру, шарттарды дайындау және құқықтық сараптама жасау, корпоративтік мәселелерді сүйемелдеу және мәмілелерді кешенді түрде қолдау. Біз құрылымдалған тәсілді, құқықтық қорғаудың жоғары деңгейін және тәуекелдерді жүйелі бақылауды қамтамасыз етеміз.',
+    en: 'Professional consulting, drafting and legal review of contracts, support of corporate matters, and comprehensive transaction support. We ensure a structured approach, a high level of legal protection, and systematic risk control.',
   },
   legalPill: { ru: '⚖ Legal', kk: '⚖ Legal', en: '⚖ Legal' },
 
   accTitle: { ru: 'Бухгалтерские услуги', kk: 'Бухгалтерлік қызметтер', en: 'Accounting services' },
   accSub: {
-    ru: 'Сопровождение учета, отчетность, налоговые консультации и настройка процессов — чтобы финансы были предсказуемыми.',
-    kk: 'Есеп жүргізу, есептілік, салық кеңестері және процестерді баптау — қаржыңыз болжамды болуы үшін.',
-    en: 'Bookkeeping support, reporting, tax advisory, and process setup — to keep finances predictable.',
+  ru: 'Профессиональное сопровождение бухгалтерского и налогового учета, подготовка и сдача отчетности, налоговое консультирование и выстраивание учетных процессов. Обеспечиваем точность данных, соответствие требованиям законодательства и финансовую предсказуемость для бизнеса.',
+  kk: 'Бухгалтерлік және салықтық есепті кәсіби түрде сүйемелдеу, есептілікті дайындау және тапсыру, салықтық кеңес беру және есеп жүргізу процестерін құру. Біз деректердің дәлдігін, заңнама талаптарына сәйкестікті және бизнес үшін қаржылық болжамдылықты қамтамасыз етеміз.',
+  en: 'Professional support of accounting and tax records, preparation and submission of reports, tax consulting, and structuring of accounting processes. We ensure data accuracy, compliance with legal requirements, and financial predictability for business.',
   },
   accPill: { ru: '⌁ Accounting', kk: '⌁ Accounting', en: '⌁ Accounting' },
 
   howTitle: { ru: 'Как мы работаем', kk: 'Қалай жұмыс істейміз', en: 'How we work' },
   howDesc: {
-    ru: 'На старте уточняем вводные и фиксируем план работ. Далее — ведём процесс, согласуем документы/шаги, держим сроки и выдаём результат в понятном виде.',
-    kk: 'Басында енгізілімді нақтылап, жұмыс жоспарын бекітеміз. Кейін — процесті жүргізіп, құжаттар/қадамдарды келісеміз, мерзімді сақтап, нәтижені түсінікті түрде береміз.',
-    en: 'We clarify inputs and confirm a work plan upfront. Then we run the process, align documents/steps, keep deadlines, and deliver a clear final result.',
+     ru: 'Обеспечиваем защиту интересов бизнеса и контроль правовых рисков на всех этапах.',
+  kk: 'Бизнестің мүдделерін қорғауды және барлық кезеңдерде құқықтық тәуекелдерді бақылауды қамтамасыз етеміз.',
+  en: 'We ensure protection of business interests and control of legal risks at all stages.',
   },
   howBtnRequest: { ru: 'Оставить заявку', kk: 'Өтінім қалдыру', en: 'Submit a request' },
   howBtnAsk: { ru: 'Задать вопрос', kk: 'Сұрақ қою', en: 'Ask a question' },
 
   steps: {
-    s1t: { ru: '1) Уточняем задачу', kk: '1) Міндетті нақтылаймыз', en: '1) Clarify the task' },
-    s1d: { ru: 'Коротко собираем вводные, контекст и желаемый результат.', kk: 'Енгізілімді, контексті және күтілетін нәтижені қысқаша жинаймыз.', en: 'We gather inputs, context, and desired outcome.' },
+   s1t: {
+  ru: '1) Уточняем задачу',
+  kk: '1) Міндетті нақтылаймыз',
+  en: '1) Clarify the task',
+},
+s1d: {
+  ru: 'Совместно с клиентом уточняем цели проекта, объем работ и ключевые критерии результата с учетом бизнес-контекста и регуляторных требований.',
+  kk: 'Клиентпен бірлесе отырып, бизнес-контексті және реттеуші талаптарды ескере отырып, жобаның мақсаттарын, жұмыс көлемін және нәтижесінің негізгі критерийлерін нақтылаймыз.',
+  en: 'Together with the client, we clarify the project goals, scope of work, and key outcome criteria, taking into account the business context and regulatory requirements.',
+},
+s2t: {
+  ru: '2) Фиксируем план',
+  kk: '2) Жоспарды бекітеміз',
+  en: '2) Confirm the plan',
+},
+s2d: {
+  ru: 'Формируем детальный план работ, определяем этапы, сроки, роли сторон и формат коммуникаций для обеспечения прозрачности и контроля исполнения.',
+  kk: 'Жұмыстың егжей-тегжейлі жоспарын қалыптастырамыз, орындалудың ашықтығы мен бақылауын қамтамасыз ету үшін кезеңдерді, мерзімдерді, тараптардың рөлдерін және коммуникация форматтарын айқындаймыз.',
+  en: 'We develop a detailed work plan, define stages, timelines, roles of the parties, and communication formats to ensure transparency and execution control.',
+},
 
-    s2t: { ru: '2) Фиксируем план', kk: '2) Жоспарды бекітеміз', en: '2) Confirm the plan' },
-    s2d: { ru: 'Пишем шаги, сроки и формат взаимодействия.', kk: 'Қадамдар, мерзім және байланыс форматын жазамыз.', en: 'We define steps, timeline, and collaboration format.' },
+s3t: {
+  ru: '3) Делаем работу',
+  kk: '3) Жұмысты орындаймыз',
+  en: '3) Do the work',
+},
+s3d: {
+  ru: 'Осуществляем работу над запросом (проектом) в соответствии с утвержденным планом, готовим заключения, анализируем материалы и сопровождаем согласования.',
+  kk: 'Бекітілген жоспарға сәйкес сұраныс (жоба) бойынша жұмысты орындаймыз, қорытындыларды дайындаймыз, материалдарды талдаймыз және келісулерді сүйемелдейміз.',
+  en: 'We carry out work on the request (project) in accordance with the approved plan, prepare conclusions, analyze materials, and support approvals.',
+},
 
-    s3t: { ru: '3) Делаем работу', kk: '3) Жұмысты орындаймыз', en: '3) Do the work' },
-    s3d: { ru: 'Готовим документы/учёт, согласовываем, правим, доводим до результата.', kk: 'Құжаттар/есепті дайындаймыз, келісеміз, түзетеміз, нәтижеге жеткіземіз.', en: 'We prepare docs/accounting, align, revise, and deliver.' },
+s4t: {
+  ru: '4) Сдаём результат',
+  kk: '4) Нәтижені тапсырамыз',
+  en: '4) Deliver the result',
+},
+s4d: {
+  ru: 'Предоставляем итоговые материалы, ключевые выводы и практические рекомендации, а также обсуждаем дальнейшие шаги.',
+  kk: 'Қорытынды материалдарды, негізгі тұжырымдарды және практикалық ұсынымдарды ұсынамыз, сондай-ақ келесі қадамдарды талқылаймыз.',
+  en: 'We provide final materials, key findings, and practical recommendations, and also discuss next steps.',
+},
 
-    s4t: { ru: '4) Сдаём результат', kk: '4) Нәтижені тапсырамыз', en: '4) Deliver the result' },
-    s4d: { ru: 'Отдаем финальные материалы + рекомендации и следующий шаг.', kk: 'Қорытынды материалдар + ұсыныстар және келесі қадамды береміз.', en: 'We deliver final materials, recommendations, and next steps.' },
-  },
-
-  badges: {
-    b1t: { ru: 'SLA', kk: 'SLA', en: 'SLA' },
-    b1d: { ru: 'Сроки фиксируем заранее', kk: 'Мерзім алдын ала бекітіледі', en: 'Deadlines are agreed upfront' },
-
-    b2t: { ru: 'Чат', kk: 'Чат', en: 'Chat' },
-    b2d: { ru: 'Быстрая коммуникация', kk: 'Жылдам байланыс', en: 'Fast communication' },
-
-    b3t: { ru: 'Результат', kk: 'Нәтиже', en: 'Result' },
-    b3d: { ru: 'Понятные документы и шаги', kk: 'Түсінікті құжаттар мен қадамдар', en: 'Clear documents and steps' },
   },
 },
 
@@ -144,28 +165,30 @@ serviceCards: {
     },
 
     l2: {
-      title: { ru: 'Договорная работа', kk: 'Шарттармен жұмыс', en: 'Contracts' },
+      title: { ru: 'Договорная работа и сопровождение сделок',
+  kk: 'Шарттық жұмыс және мәмілелерді сүйемелдеу',
+  en: 'Contract drafting and transaction support'},
       desc: {
-        ru: 'Подготовка/проверка договоров, правки, протоколы разногласий, юридическая экспертиза условий.',
-        kk: 'Шарттарды дайындау/тексеру, түзетулер, келіспеушілік хаттамалары, шарттарды құқықтық сараптау.',
-        en: 'Drafting/reviewing contracts, edits, dispute protocols, and legal review of terms.',
+        ru: 'Комплексное юридическое сопровождение договорных отношений и сделок: от подготовки и экспертизы договоров до участия в переговорах и фиксации договоренностей.',
+  kk: 'Шарттық қатынастар мен мәмілелерді кешенді құқықтық сүйемелдеу: шарттарды дайындау мен сараптамадан бастап келіссөздерге қатысуға және келісімдерді бекітуге дейін.',
+  en: 'Comprehensive legal support of contractual relations and transactions: from drafting and legal review of contracts to participation in negotiations and formalization of agreements.',
       },
       formatTitle: { ru: 'Формат работы', kk: 'Жұмыс форматы', en: 'How it works' },
       items: {
         ru: [
-          'Получаем договор/ТЗ и задаём уточняющие вопросы',
-          'Отмечаем риски и предлагаем безопасные формулировки',
-          'Согласуем финальную версию и готовим пакет приложений/актов при необходимости',
+         'Анализ договоров, ТЗ и условий сделки, выявление рисков и подготовка правок',
+         'Формирование правовой позиции и участие в переговорах (онлайн / офлайн)',
+         'Согласование и оформление финальных договоренностей (договоры, приложения, акты, протоколы)',
         ],
         kk: [
-          'Шарт/ТТ алып, нақтылайтын сұрақтар қоямыз',
-          'Тәуекелдерді көрсетіп, қауіпсіз тұжырымдарды ұсынамыз',
-          'Соңғы нұсқаны келісіп, қажет болса қосымшалар/актілер пакетін дайындаймыз',
+          'Шарттарды, техникалық тапсырманы және мәміле шарттарын талдау, тәуекелдерді анықтау және түзетулерді дайындау',
+          'Құқықтық ұстанымды қалыптастыру және келіссөздерге қатысу (онлайн / офлайн)',
+          'Қорытынды келісімдерді келісу және рәсімдеу (шарттар, қосымшалар, актілер, хаттамалар)',
         ],
         en: [
-          'We receive the contract/requirements and clarify details',
-          'We highlight risks and propose safer wording',
-          'We finalize and prepare addendums/acts if needed',
+          'Analysis of contracts, terms of reference, and transaction terms, identification of risks, and preparation of amendments',
+          'Development of a legal position and participation in negotiations (online / offline)',
+          'Coordination and formalization of final agreements (contracts, appendices, acts, protocols)',
         ],
       },
       eta: { ru: '1–3 дня типовой договор', kk: 'Типтік шарт 1–3 күн', en: '1–3 days for a standard contract' },
@@ -200,17 +223,17 @@ serviceCards: {
     },
 
     l4: {
-      title: { ru: 'Сопровождение сделок и переговоров', kk: 'Мәмілелер мен келіссөздерді сүйемелдеу', en: 'Deal & negotiation support' },
+      title: { ru: 'Due Diligence', kk: 'Due Diligence', en: 'Due Diligence' },
       desc: {
-        ru: 'Помогаем согласовать условия, фиксируем договоренности, защищаем интересы бизнеса на каждом этапе.',
-        kk: 'Шарттарды келісуге көмектесеміз, келісімдерді бекітеміз, бизнес мүддесін әр кезеңде қорғаймыз.',
-        en: 'We help align terms, document agreements, and protect your business interests at every stage.',
+        ru: 'Комплексная правовая и финансовая проверка бизнеса, активов и сделок.',
+  kk: 'Бизнесті, активтерді және мәмілелерді кешенді құқықтық және қаржылық тексеру.',
+  en: 'Comprehensive legal and financial due diligence of businesses, assets, and transactions.',
       },
       formatTitle: { ru: 'Формат работы', kk: 'Жұмыс форматы', en: 'How it works' },
       items: {
-        ru: ['Подготовка позиции и аргументов', 'Участие в переговорах (онлайн/офлайн)', 'Фиксация договоренностей в документах (договора, письма, протоколы)'],
-        kk: ['Позиция мен аргументтерді дайындау', 'Келіссөздерге қатысу (онлайн/офлайн)', 'Келісімдерді құжатпен бекіту (шарт, хат, хаттама)'],
-        en: ['Prepare position and arguments', 'Join negotiations (online/offline)', 'Document agreements (contracts, letters, protocols)'],
+        ru: ['Анализ корпоративной, договорной и финансовой документации', 'Выявление правовых, налоговых и финансовых рисков', 'Подготовка структурированного отчета с выводами и рекомендациями'],
+        kk: ['Корпоративтік, шарттық және қаржылық құжаттаманы талдау', 'Құқықтық, салықтық және қаржылық тәуекелдерді анықтау','Қорытындылар мен ұсынымдары бар құрылымдалған есепті дайындау'],
+        en: ['Analysis of corporate, contractual, and financial documentation', 'Identification of legal, tax, and financial risks', 'Preparation of a structured report with findings and recommendations'],
       },
       price: { ru: 'Формат: почасово или пакет', kk: 'Формат: сағаттық немесе пакет', en: 'Pricing: hourly or package' },
     },
@@ -318,9 +341,9 @@ serviceCards: {
     heroTitleA: { ru: 'Aspire Consult Kazakhstan — экспертиза, ', kk: 'Aspire Consult Kazakhstan — табысқа ', en: 'Aspire Consult Kazakhstan — expertise ' },
     heroTitleB: { ru: 'ведущая к успеху', kk: 'жеткізетін тәжірибе', en: 'that drives success' },
     heroDesc: {
-      ru: 'Это отражение нашей философии: высокие профессиональные стандарты, стратегическое мышление и ориентация на долгосрочный успех клиентов.Мы помогаем бизнесу не только решать текущие юридические, налоговые и бухгалтерские задачи, но и уверенно двигаться вперёд — к устойчивому развитию и росту.',
-      kk: 'Бұл біздің жоғары кәсіби стандарттар, стратегиялық ойлау және клиенттеріміздің табысына ұзақ мерзімді бағдарлану философиямызды көрсетеді.Біз бизнесті тек ағымдағы заңдық, салықтық және бухгалтерлік мәселелерді шешуде ғана емес, сонымен қатар тұрақты өсуге сенімді түрде алға жылжуға да қолдаймыз.',
-      en: 'It reflects our philosophy of high professional standards, strategic thinking, and a long-term focus on our clients’ success.We support businesses not only in addressing current legal, tax, and accounting matters, but also in moving forward with confidence toward sustainable growth.',
+      ru: 'Это отражение нашей философии: высокие профессиональные стандарты, стратегическое мышление и ориентация на долгосрочный успех клиентов. Мы помогаем бизнесу не только решать текущие юридические, налоговые и бухгалтерские задачи, но и уверенно двигаться вперёд — к устойчивому развитию и росту.',
+      kk: 'Бұл біздің жоғары кәсіби стандарттар, стратегиялық ойлау және клиенттеріміздің табысына ұзақ мерзімді бағдарлану философиямызды көрсетеді. Біз бизнесті тек ағымдағы заңдық, салықтық және бухгалтерлік мәселелерді шешуде ғана емес, сонымен қатар тұрақты өсуге сенімді түрде алға жылжуға да қолдаймыз.',
+      en: 'It reflects our philosophy of high professional standards, strategic thinking, and a long-term focus on our clients’ success. We support businesses not only in addressing current legal, tax, and accounting matters, but also in moving forward with confidence toward sustainable growth.',
     },
     btnConsult: { ru: 'Получить консультацию', kk: 'Кеңес алу', en: 'Get a consultation' },
     btnServices: { ru: 'Смотреть услуги', kk: 'Қызметтерді көру', en: 'View services' },
@@ -387,9 +410,9 @@ service6d: {
 
     block3Title: { ru: 'Удобная работа и понятные шаги', kk: 'Ыңғайлы жұмыс және түсінікті қадамдар', en: 'Comfortable work and clear steps' },
     block3Desc: {
-      ru: 'Вы получаете структурированный процесс: что делаем, когда делаем и какой результат будет на каждом этапе. Общаемся делово и без лишней бюрократии.',
-      kk: 'Сіз құрылымды процесс аласыз: не істейміз, қашан істейміз және әр кезеңнің нәтижесі қандай. Артық бюрократиясыз.',
-      en: 'You get a structured process: what we do, when we do it, and what result you get at each step. Business-like communication, no bureaucracy.',
+      ru: 'Вы получаете структурированный процесс: что делаем, когда делаем и какой результат будет на каждом этапе.',
+      kk: 'Сіз құрылымды процесс аласыз: не істейміз, қашан істейміз және әр кезеңнің нәтижесі қандай. ',
+      en: 'You get a structured process: what we do, when we do it, and what result you get at each step. ',
     },
     workWithUs: { ru: 'Работать с нами', kk: 'Бізбен жұмыс', en: 'Work with us' },
 
@@ -409,14 +432,14 @@ about: {
     en: 'Aspire Consult Kazakhstan —',
   },
   heroTitleB: {
-    ru: 'сопровождение бизнеса',
-    kk: 'бизнесті сүйемелдеу',
-    en: 'business support',
+     ru: 'надежное сопровождение бизнеса.',
+  kk: 'бизнесті сенімді түрде сүйемелдеу.',
+  en: 'reliable business support.',
   },
   heroDesc: {
-    ru: 'Мы помогаем компаниям решать юридические и бухгалтерские задачи спокойно и прозрачно: фиксируем шаги, сроки и результат — без лишней бюрократии.',
-    kk: 'Компанияларға заңгерлік және бухгалтерлік міндеттерді тыныш әрі ашық шешуге көмектесеміз: қадамдар, мерзім және нәтижені бекітеміз — артық бюрократиясыз.',
-    en: 'We help companies solve legal and accounting tasks calmly and transparently: we confirm steps, timelines, and outcomes — without unnecessary bureaucracy.',
+   ru: 'Мы предоставляем компаниям комплексное юридическое, налоговое и бухгалтерское сопровождение, обеспечивая прозрачность процессов, контроль ключевых этапов и достижение результатов без излишней бюрократии.',
+  kk: 'Біз компанияларға процестердің ашықтығын, негізгі кезеңдерді бақылауды және артық бюрократиясыз нәтижеге қол жеткізуді қамтамасыз ете отырып, кешенді құқықтық, салықтық және бухгалтерлік сүйемелдеу көрсетеміз.',
+  en: 'We provide companies with comprehensive legal, tax, and accounting support, ensuring process transparency, control of key stages, and achievement of results without excessive bureaucracy.',
   },
   heroBtnConsult: { ru: 'Получить консультацию', kk: 'Кеңес алу', en: 'Get a consultation' },
   heroBtnServices: { ru: 'Смотреть услуги', kk: 'Қызметтерді көру', en: 'View services' },
@@ -431,11 +454,39 @@ about: {
   quickContact: { ru: 'Телефон / Email', kk: 'Телефон / Email', en: 'Phone / Email' },
   quickCompany: { ru: 'Компания', kk: 'Компания', en: 'Company' },
   quickRole: { ru: 'Должность', kk: 'Лауазым', en: 'Role' },
-  quickPrivacy: {
-    ru: 'Данные обрабатываются конфиденциально.',
-    kk: 'Деректер құпия түрде өңделеді.',
-    en: 'Your data is processed confidentially.',
-  },
+quickMessage: {
+  ru: 'Кратко опишите запрос',
+  kk: 'Сұрауды қысқаша сипаттаңыз',
+  en: 'Briefly describe your request',
+},
+quickMessagePlaceholder: {
+  ru: 'Коротко опишите ваш запрос...',
+  kk: 'Сұрауыңызды қысқаша сипаттаңыз...',
+  en: 'Briefly describe your request...',
+},
+quickSend: {
+  ru: 'Отправить',
+  kk: 'Жіберу',
+  en: 'Send',
+},
+
+quickSending: {
+  ru: 'Отправляем...',
+  kk: 'Жіберілуде...',
+  en: 'Sending...',
+},
+
+quickSent: {
+  ru: 'Отправлено',
+  kk: 'Жіберілді',
+  en: 'Sent',
+},
+
+quickError: {
+  ru: 'Не удалось отправить',
+  kk: 'Жіберу мүмкін болмады',
+  en: 'Failed to send',
+},
 
   stats1Big: { ru: '5+', kk: '5+', en: '5+' },
   stats1Title: { ru: 'Лет практики', kk: 'Жыл тәжірибе', en: 'Years of practice' },
@@ -451,22 +502,63 @@ about: {
 
   blockAboutTitle: { ru: 'О нас', kk: 'Біз туралы', en: 'About' },
   blockAboutText: {
-    ru: 'Aspire Consult Kazakhstan — команда, которая помогает бизнесу закрывать юридические и бухгалтерские задачи “под ключ”: договоры, консультации, сопровождение сделок, учёт и отчётность.',
-    kk: 'Aspire Consult Kazakhstan — бизнеске заңгерлік және бухгалтерлік міндеттерді “толық” жабуға көмектесетін команда: шарттар, кеңес, мәмілелерді сүйемелдеу, есеп және есептілік.',
-    en: 'Aspire Consult Kazakhstan is a team that helps businesses handle legal and accounting tasks end-to-end: contracts, consulting, deal support, bookkeeping, and reporting.',
+    ru: 'Aspire Consult Kazakhstan — команда, которая предоставляет клиентам полный спектр юридических и бухгалтерских услуг «под ключ»: подготовка и экспертиза договоров, консультации, сопровождение сделок, ведение учета и отчетности.',
+  kk: 'Aspire Consult Kazakhstan — клиенттерге «под ключ» форматында заңдық және бухгалтерлік қызметтердің толық спектрін ұсынатын команда: шарттарды дайындау және сараптама жасау, кеңес беру, мәмілелерді сүйемелдеу, есеп жүргізу және есептілік тапсыру.',
+  en: 'Aspire Consult Kazakhstan is a team that provides clients with a full range of turnkey legal and accounting services: contract drafting and legal review, consulting, transaction support, and accounting and reporting.'
   },
+quickPhone: { ru: 'Телефон', kk: 'Телефон', en: 'Phone' },
+quickPhonePh: { ru: '+7 (...)', kk: '+7 (...)', en: '+7 (...)' },
 
-  feature1Title: { ru: 'Практичность', kk: 'Тәжірибелік тәсіл', en: 'Practicality' },
-  feature1Desc: { ru: 'Предлагаем решения, которые реально внедрить в процесс.', kk: 'Процеске енгізуге болатын нақты шешімдерді ұсынамыз.', en: 'We propose solutions that are realistic to implement.' },
+quickEmail: { ru: 'Email', kk: 'Email', en: 'Email' },
+quickEmailPh: { ru: 'name@example.com', kk: 'name@example.com', en: 'name@example.com' },
 
-  feature2Title: { ru: 'Прозрачность', kk: 'Ашықтық', en: 'Transparency' },
-  feature2Desc: { ru: 'Сразу фиксируем объём работ, сроки и формат коммуникации.', kk: 'Жұмыс көлемін, мерзімді және байланыс форматын бірден бекітеміз.', en: 'We confirm scope, timeline, and communication format upfront.' },
+quickSubject: { ru: 'Тема запроса', kk: 'Сұрау тақырыбы', en: 'Subject' },
+quickSubjectPh: { ru: 'Например: сопровождение сделки', kk: 'Мысалы: мәмілені сүйемелдеу', en: 'e.g., transaction support' },
 
-  feature3Title: { ru: 'Контроль рисков', kk: 'Тәуекелді бақылау', en: 'Risk control' },
-  feature3Desc: { ru: 'Проверяем последствия до подписаний и оплат.', kk: 'Қол қою мен төлемге дейін салдарын тексереміз.', en: 'We check consequences before signing and payments.' },
+ feature1Title: {
+  ru: 'Практичность',
+  kk: 'Тәжірибелік тәсіл',
+  en: 'Practicality',
+},
+feature1Desc: {
+  ru: 'Предлагаем решения, которые реально внедрить в бизнес процесс.',
+  kk: 'Бизнес-процеске нақты енгізуге болатын шешімдерді ұсынамыз.',
+  en: 'We offer solutions that can realistically be implemented into business processes.',
+},
 
-  feature4Title: { ru: 'Деловой стиль', kk: 'Іскерлік стиль', en: 'Business-like' },
-  feature4Desc: { ru: 'Минимум “воды”, максимум ясности и результата.', kk: 'Артық сөзсіз — максимум айқындық пен нәтиже.', en: 'Less fluff — more clarity and results.' },
+feature2Title: {
+  ru: 'Прозрачность',
+  kk: 'Ашықтық',
+  en: 'Transparency',
+},
+feature2Desc: {
+  ru: 'Сразу фиксируем объём работ, сроки и формат коммуникации.',
+  kk: 'Жұмыс көлемін, мерзімдерді және коммуникация форматын бірден бекітеміз.',
+  en: 'We immediately define the scope of work, timelines, and communication format.',
+},
+
+feature3Title: {
+  ru: 'Контроль рисков',
+  kk: 'Тәуекелдерді бақылау',
+  en: 'Risk control',
+},
+feature3Desc: {
+  ru: 'Заранее проверяем риски и оцениваем последствия для вашего бизнеса.',
+  kk: 'Тәуекелдерді алдын ала тексеріп, сіздің бизнесіңіз үшін салдарын бағалаймыз.',
+  en: 'We assess risks in advance and evaluate their impact on your business.',
+},
+
+feature4Title: {
+  ru: 'Деловой стиль',
+  kk: 'Іскерлік стиль',
+  en: 'Business style',
+},
+feature4Desc: {
+  ru: 'Максимум нацеленности на результат.',
+  kk: 'Нәтижеге барынша бағытталу.',
+  en: 'Maximum focus on results.',
+},
+
 
   whoKicker: { ru: 'ASPIRE CONSULT KAZAKHSTAN', kk: 'ASPIRE CONSULT KAZAKHSTAN', en: 'ASPIRE CONSULT KAZAKHSTAN' },
   whoTitleA: { ru: 'Кто мы —', kk: 'Біз кімбіз —', en: 'Who we are —' },
@@ -484,80 +576,128 @@ about: {
 
   missionTitle: { ru: 'Миссия', kk: 'Миссия', en: 'Mission' },
   missionDesc: {
-    ru: 'Наша миссия — сделать юридические и финансовые процессы предсказуемыми: меньше рисков, меньше хаоса, больше контроля и ясных шагов.',
-    kk: 'Біздің миссия — құқықтық және қаржылық процестерді болжамды ету: тәуекел аз, хаос аз, бақылау көп және айқын қадамдар.',
-    en: 'Our mission is to make legal and financial processes predictable: fewer risks, less chaos, more control and clear steps.',
+   ru: 'Наша миссия — предоставлять клиентам стратегическое юридическое и финансовое сопровождение, создавая прозрачность, минимизируя риски и обеспечивая практичные решения для устойчивого роста. Мы стремимся быть надежным партнером, который помогает бизнесу достигать своих целей с максимальной эффективностью и уверенностью в каждом шаге.',
+  kk: 'Біздің миссиямыз — клиенттерге стратегиялық құқықтық және қаржылық сүйемелдеу көрсету, процестердің ашықтығын қамтамасыз ету, тәуекелдерді азайту және тұрақты өсім үшін практикалық шешімдер ұсыну. Біз бизнестің әр қадамында барынша тиімділік пен сенімділікпен өз мақсаттарына жетуіне көмектесетін сенімді серіктес болуға ұмтыламыз.',
+  en: 'Our mission is to provide clients with strategic legal and financial support by creating transparency, minimizing risks, and delivering practical solutions for sustainable growth. We strive to be a reliable partner that helps businesses achieve their goals with maximum efficiency and confidence at every step.',
   },
-  focusTitle: { ru: 'Фокус', kk: 'Фокус', en: 'Focus' },
-  focusDesc: { ru: 'Документы, сроки, ответственность, результат.', kk: 'Құжаттар, мерзім, жауапкершілік, нәтиже.', en: 'Documents, deadlines, responsibility, results.' },
 
-  bullet1Title: { ru: 'Структура', kk: 'Құрылым', en: 'Structure' },
-  bullet1Desc: { ru: 'Наводим порядок в документах и правилах — чтобы процессы работали.', kk: 'Құжаттар мен ережелерді реттейміз — процестер жұмыс істеуі үшін.', en: 'We organize documents and rules so processes work.' },
+ bullet1Title: {
+  ru: 'Структура',
+  kk: 'Құрылым',
+  en: 'Structure',
+},
+bullet1Desc: {
+  ru: 'Создаем порядок в документации и внутренних процессах для эффективной работы компании.',
+  kk: 'Компанияның тиімді жұмыс істеуі үшін құжаттамада және ішкі процестерде тәртіп орнатамыз.',
+  en: 'We create order in documentation and internal processes to ensure efficient company operations.',
+},
 
-  bullet2Title: { ru: 'Риски', kk: 'Тәуекел', en: 'Risk' },
-  bullet2Desc: { ru: 'Договоры, условия, ответственность — проверяем до того, как станет поздно.', kk: 'Шарттар, талаптар, жауапкершілік — кеш болмай тұрғанда тексереміз.', en: 'We review contracts and responsibilities before it’s too late.' },
+bullet2Title: {
+  ru: 'Риски',
+  kk: 'Тәуекелдер',
+  en: 'Risks',
+},
+bullet2Desc: {
+  ru: 'Анализируем и минимизируем возможные правовые и финансовые риски.',
+  kk: 'Мүмкін болатын құқықтық және қаржылық тәуекелдерді талдап, азайтамыз.',
+  en: 'We analyze and minimize potential legal and financial risks.',
+},
 
-  bullet3Title: { ru: 'Время', kk: 'Уақыт', en: 'Time' },
-  bullet3Desc: { ru: 'Берём на себя рутину: подготовка, согласование, контроль этапов.', kk: 'Рутинаны өзіміз аламыз: дайындау, келісу, кезеңдерді бақылау.', en: 'We take routine off your plate: prep, alignment, stage control.' },
+bullet3Title: {
+  ru: 'Время',
+  kk: 'Уақыт',
+  en: 'Time',
+},
+bullet3Desc: {
+  ru: 'Берем на себя подготовку, согласование и контроль всех этапов, освобождая ваши ресурсы для стратегических задач.',
+  kk: 'Барлық кезеңдерді дайындауды, келісуді және бақылауды өз мойнымызға алып, сіздің ресурстарыңызды стратегиялық міндеттер үшін босатамыз.',
+  en: 'We take over preparation, coordination, and control of all stages, freeing your resources for strategic tasks.',
+},
 
-  bullet4Title: { ru: 'Рост', kk: 'Өсу', en: 'Growth' },
-  bullet4Desc: { ru: 'Сопровождаем изменения: партнёры, расширение, новые направления.', kk: 'Өзгерістерді сүйемелдейміз: серіктестер, кеңею, жаңа бағыттар.', en: 'We support change: partners, expansion, new directions.' },
-
-  missionStat1Big: { ru: '24/7', kk: '24/7', en: '24/7' },
-  missionStat1Title: { ru: 'Связь', kk: 'Байланыс', en: 'Contact' },
-  missionStat1Sub: { ru: 'в рабочие часы быстро отвечаем', kk: 'жұмыс уақытында тез жауап береміз', en: 'fast replies during business hours' },
-
-  missionStat2Big: { ru: 'SLA', kk: 'SLA', en: 'SLA' },
-  missionStat2Title: { ru: 'Сроки', kk: 'Мерзім', en: 'Deadlines' },
-  missionStat2Sub: { ru: 'фиксируем дедлайны', kk: 'дедлайнды бекітеміз', en: 'deadlines are fixed' },
-
-  missionStat3Big: { ru: 'OK', kk: 'OK', en: 'OK' },
-  missionStat3Title: { ru: 'План', kk: 'Жоспар', en: 'Plan' },
-  missionStat3Sub: { ru: 'всегда есть следующий шаг', kk: 'әрқашан келесі қадам бар', en: 'there’s always a next step' },
-
+bullet4Title: {
+  ru: 'Рост',
+  kk: 'Өсу',
+  en: 'Growth',
+},
+bullet4Desc: {
+  ru: 'Поддерживаем бизнес в процессе роста и изменений: от расширения до внедрения новых направлений.',
+  kk: 'Бизнесті өсу және өзгерістер процесінде қолдаймыз: кеңеюден бастап жаңа бағыттарды енгізуге дейін.',
+  en: 'We support businesses through growth and change, from expansion to the introduction of new directions.',
+},
   valuesTitle: { ru: 'Наши ценности', kk: 'Құндылықтарымыз', en: 'Our values' },
   valuesDesc: {
-    ru: 'Чтобы клиенту было спокойно: мы показываем процесс, держим сроки и делаем результат понятным.',
-    kk: 'Клиентке тыныш болу үшін: процесті көрсетеміз, мерзімді сақтаймыз және нәтижені түсінікті етеміз.',
-    en: 'So clients feel confident: we show the process, keep deadlines, and make results clear.',
+     ru: 'В Aspire Consult Kazakhstan мы убеждены, что основой успешного партнерства является доверие. Мы создаем его через прозрачность наших процессов, неизменное соблюдение обязательств и внимание к каждой детали. Наши клиенты могут быть уверены, что мы не только решаем их задачи, но и действуем в их интересах на каждом шаге.',
+  kk: 'Aspire Consult Kazakhstan-та біз табысты серіктестіктің негізі — сенім деп есептейміз. Біз оны процестеріміздің ашықтығы, міндеттемелерді мүлтіксіз орындау және әрбір детальға мұқият қарау арқылы қалыптастырамыз. Клиенттеріміз біз тек олардың мәселелерін шешіп қана қоймай, әр қадамда олардың мүдделері үшін әрекет ететінімізге сенімді бола алады.',
+  en: 'At Aspire Consult Kazakhstan, we believe that trust is the foundation of a successful partnership. We build it through transparency of our processes, consistent fulfillment of our commitments, and attention to every detail. Our clients can be confident that we not only solve their challenges but also act in their best interests at every step.',
   },
 
-  value1Title: { ru: 'Прозрачность', kk: 'Ашықтық', en: 'Transparency' },
-  value1Desc: { ru: 'План работ, этапы и согласования — без сюрпризов.', kk: 'Жоспар, кезеңдер және келісімдер — күтпеген жағдайсыз.', en: 'Plan, stages, and approvals — no surprises.' },
+ value1Title: {
+  ru: 'Прозрачность',
+  kk: 'Ашықтық',
+  en: 'Transparency',
+},
+value1Desc: {
+  ru: 'Предоставляем чёткий план работы, фиксируем ключевые этапы и согласования, минимизируя неопределенности и обеспечивая полное понимание процесса.',
+  kk: 'Жұмыстың нақты жоспарын ұсынамыз, негізгі кезеңдер мен келісімдерді бекітеміз, белгісіздікті азайтып, процесті толық түсінуді қамтамасыз етеміз.',
+  en: 'We provide a clear work plan, define key stages and approvals, minimizing uncertainty and ensuring full understanding of the process.',
+},
 
-  value2Title: { ru: 'Ответственность', kk: 'Жауапкершілік', en: 'Responsibility' },
-  value2Desc: { ru: 'Берём обязательства и доводим до результата.', kk: 'Міндеттеме алып, нәтижеге жеткіземіз.', en: 'We take ownership and deliver outcomes.' },
+value2Title: {
+  ru: 'Ответственность',
+  kk: 'Жауапкершілік',
+  en: 'Responsibility',
+},
+value2Desc: {
+  ru: 'Берём на себя обязательства и доводим их до конечного результата, гарантируя выполнение в срок и с высоким качеством.',
+  kk: 'Міндеттемелерді өз мойнымызға алып, оларды соңғы нәтижеге дейін жеткіземіз, мерзімінде және жоғары сапамен орындалуын қамтамасыз етеміз.',
+  en: 'We take responsibility for our commitments and carry them through to the final result, ensuring timely delivery and high quality.',
+},
 
-  value3Title: { ru: 'Конфиденциальность', kk: 'Құпиялылық', en: 'Confidentiality' },
-  value3Desc: { ru: 'Аккуратно работаем с данными и документами.', kk: 'Деректер мен құжаттармен ұқыпты жұмыс істейміз.', en: 'We handle data and documents carefully.' },
+value3Title: {
+  ru: 'Конфиденциальность',
+  kk: 'Құпиялылық',
+  en: 'Confidentiality',
+},
+value3Desc: {
+  ru: 'Обрабатываем ваши данные и документы с максимально строгим соблюдением стандартов конфиденциальности и безопасности.',
+  kk: 'Сіздің деректеріңіз бен құжаттарыңызды құпиялылық пен қауіпсіздік стандарттарын қатаң сақтай отырып өңдейміз.',
+  en: 'We handle your data and documents with the strictest adherence to confidentiality and security standards.',
+},
 
-  value4Title: { ru: 'Партнёрство', kk: 'Серіктестік', en: 'Partnership' },
-  value4Desc: { ru: 'Смотрим на задачу глазами бизнеса, а не “по шаблону”.', kk: 'Міндетке “шаблонмен” емес, бизнес көзімен қараймыз.', en: 'We see tasks through a business lens, not templates.' },
+value4Title: {
+  ru: 'Партнёрство',
+  kk: 'Серіктестік',
+  en: 'Partnership',
+},
+value4Desc: {
+  ru: 'Мы не следуем шаблонам. Смотрим на задачи глазами бизнеса и разрабатываем индивидуальные решения, ориентированные на реальные потребности клиента.',
+  kk: 'Біз шаблондармен жұмыс істемейміз. Міндеттерге бизнес көзімен қарап, клиенттің нақты қажеттіліктеріне бағытталған жеке шешімдер әзірлейміз.',
+  en: 'We do not follow templates. We view tasks through a business lens and develop tailored solutions focused on the client’s real needs.',
+},
 
-  ctaTitle: { ru: 'Обсудим задачу и дадим понятный план', kk: 'Міндетті талқылап, түсінікті жоспар береміз', en: 'Let’s discuss and provide a clear plan' },
-  ctaDesc: { ru: 'Опишите запрос — предложим формат работы, сроки и стоимость.', kk: 'Сұранысты сипаттаңыз — формат, мерзім және құнын ұсынамыз.', en: 'Describe your request — we’ll propose format, timeline, and cost.' },
+
+  ctaTitle: {   ru: 'Обсудим ваш запрос и предложим решение',
+  kk: 'Сіздің сұрауыңызды талқылап, шешім ұсынамыз',
+  en: 'We will discuss your request and propose a solution', },
+  ctaDesc: { ru: 'Опишите свой запрос, и мы разработаем индивидуальный подход с чёткими сроками и прозрачной оценкой стоимости.',
+  kk: 'Өз сұрауыңызды сипаттаңыз, біз нақты мерзімдермен және құнды ашық бағалаумен жеке тәсіл әзірлейміз.',
+  en: 'Describe your request, and we will develop a tailored approach with clear timelines and transparent pricing.', },
   ctaBtn: { ru: 'Получить консультацию', kk: 'Кеңес алу', en: 'Get a consultation' },
 } as const,
 contacts: {
   heroTitleA: { ru: 'Связаться с Aspire Consult Kazakhstan —', kk: 'Aspire Consult Kazakhstan-пен байланысу —', en: 'Contact Aspire Consult Kazakhstan —' },
   heroTitleB: { ru: 'быстро и удобно', kk: 'тез әрі ыңғайлы', en: 'fast and convenient' },
   heroDesc: {
-    ru: 'Напишите в мессенджер, отправьте письмо или оставьте заявку на консультацию — мы уточним задачу и предложим следующий шаг.',
-    kk: 'Мессенджерге жазыңыз, хат жіберіңіз немесе кеңес алуға өтініш қалдырыңыз — міндетті нақтылап, келесі қадамды ұсынамыз.',
-    en: 'Message us, send an email, or request a consultation — we’ll clarify your task and propose the next step.',
+   ru: 'Напишите в мессенджер, отправьте письмо или оставьте заявку на консультацию — мы уточним запрос и предложим следующий шаг.',
+  kk: 'Мессенджерге жазыңыз, хат жіберіңіз немесе кеңес алуға өтініш қалдырыңыз — сұрауды нақтылап, келесі қадамды ұсынамыз.',
+  en: 'Message us, send an email, or request a consultation — we’ll clarify your request and propose the next step.',
   },
 
-  stat1Big: { ru: '15–30 мин', kk: '15–30 мин', en: '15–30 min' },
+  stat1Big: {  ru: 'В течение 2 часов',
+  kk: '2 сағат ішінде',
+  en: 'Within 2 hours', },
   stat1Title: { ru: 'Ответ', kk: 'Жауап', en: 'Reply' },
   stat1Sub: { ru: 'в рабочее время', kk: 'жұмыс уақытында', en: 'during business hours' },
-
-  stat2Big: { ru: 'SLA', kk: 'SLA', en: 'SLA' },
-  stat2Title: { ru: 'Сроки', kk: 'Мерзім', en: 'Deadlines' },
-  stat2Sub: { ru: 'фиксируем дедлайны', kk: 'дедлайнды бекітеміз', en: 'deadlines are fixed' },
-
-  stat3Big: { ru: '1 шаг', kk: '1 қадам', en: '1 step' },
-  stat3Title: { ru: 'План', kk: 'Жоспар', en: 'Plan' },
-  stat3Sub: { ru: 'понятный следующий шаг', kk: 'түсінікті келесі қадам', en: 'clear next step' },
 
   leftTitle: { ru: 'Мессенджеры и контакты', kk: 'Мессенджерлер және байланыс', en: 'Messengers and contacts' },
 
@@ -567,7 +707,7 @@ contacts: {
 
   addrTitle: { ru: 'Адрес', kk: 'Мекенжай', en: 'Address' },
   addrLine1: { ru: 'г. Алматы, ул. Исаева 161, офис 33', kk: 'Алматы қ., Исаев көш. 161, 33-кеңсе', en: 'Almaty, Issaeva St. 161, office 33' },
-  addrLine2: { ru: 'График: Пн–Пт, 10:00–19:00', kk: 'Кесте: Дс–Жм, 10:00–19:00', en: 'Hours: Mon–Fri, 10:00–19:00' },
+  addrLine2: { ru: 'График: Пн–Пт, 09:00–18:00', kk: 'Кесте: Дс–Жм, 09:00–18:00', en: 'Hours: Mon–Fri, 09:00–18:00' },
 
   requestCardTitle: { ru: 'Заявка на консультацию', kk: 'Кеңес алуға өтініш', en: 'Consultation request' },
   requestCardDesc: { ru: 'Если хотите, сразу перейдите к полной форме заявки.', kk: 'Қаласаңыз, бірден толық өтінім формасына өтіңіз.', en: 'If you want, go straight to the full request form.' },
@@ -577,13 +717,17 @@ contacts: {
     kk: '“Өтінімге өту” батырмасын басу арқылы деректерді өңдеуге келісесіз.',
     en: 'By clicking “Go to request”, you agree to data processing.',
   },
+sendingBtn: { ru: 'Отправляем...', kk: 'Жіберілуде...', en: 'Sending...' },
+sentOk: { ru: 'Отправлено!', kk: 'Жіберілді!', en: 'Sent!' },
+sentErr: { ru: 'Не удалось отправить.', kk: 'Жіберу мүмкін болмады.', en: 'Failed to send.' },
 
   formTitle: { ru: 'Форма для отправки письма', kk: 'Хат жіберу формасы', en: 'Email form' },
-  formDemoAlert: {
-    ru: 'Форма отправлена (демо). Подключите API для реальной отправки.',
-    kk: 'Форма жіберілді (демо). Нақты жіберу үшін API қосыңыз.',
-    en: 'Form submitted (demo). Connect an API to send for real.',
-  },
+
+fCompany: { ru: 'Компания', kk: 'Компания', en: 'Company' },
+fCompanyPh: { ru: 'Название компании', kk: 'Компания атауы', en: 'Company name' },
+
+fRole: { ru: 'Должность', kk: 'Лауазым', en: 'Position' },
+fRolePh: { ru: 'Ваша должность', kk: 'Сіздің лауазымыңыз', en: 'Your position' },
 
   fName: { ru: 'Имя', kk: 'Аты', en: 'Name' },
   fNamePh: { ru: 'Ваше имя', kk: 'Атыңыз', en: 'Your name' },
@@ -598,16 +742,13 @@ contacts: {
   fSubjectPh: { ru: 'Коротко о вопросе', kk: 'Сұрақты қысқаша', en: 'Briefly about the topic' },
 
   fMsg: { ru: 'Сообщение', kk: 'Хабарлама', en: 'Message' },
-  fMsgPh: { ru: 'Опишите задачу: что нужно, сроки, детали...', kk: 'Міндетті сипаттаңыз: не керек, мерзім, детальдар...', en: 'Describe your task: needs, timeline, details...' },
-
+  fMsgPh: {
+  ru: 'Опишите запрос: что нужно, сроки, детали...',
+  kk: 'Сұрауды сипаттаңыз: не керек, мерзім, детальдар...',
+  en: 'Describe your request: needs, timeline, details...',
+},
   sendBtn: { ru: 'Отправить письмо', kk: 'Хат жіберу', en: 'Send email' },
   altBtn: { ru: 'Или заявка на консультацию', kk: 'Немесе кеңеске өтінім', en: 'Or consultation request' },
-
-  privacySmall: {
-    ru: 'Мы не передаём данные третьим лицам. Данные строго конфиденциальны.',
-    kk: 'Біз деректерді үшінші тұлғаларға бермейміз. Деректер құпия.',
-    en: 'We do not share data with third parties. Data is strictly confidential.',
-  },
 
   fastTitle: { ru: 'Нужен быстрый ответ?', kk: 'Тез жауап керек пе?', en: 'Need a quick reply?' },
   fastDesc: {
@@ -616,9 +757,9 @@ contacts: {
     en: 'Message us on Telegram or WhatsApp — we’ll clarify and suggest where to start.',
   },
   hoursNote: {
-    ru: 'Рабочие часы: Пн–Пт, 10:00–19:00 . Вне времени — ответим позже.',
-    kk: 'Жұмыс уақыты: Дс–Жм, 10:00–19:00. Уақыттан тыс — кейін жауап береміз.',
-    en: 'Business hours: Mon–Fri, 10:00–19:00. Outside hours — we’ll reply later.',
+    ru: 'Рабочие часы: Пн–Пт, 09:00–18:00 . Вне времени — ответим позже.',
+    kk: 'Жұмыс уақыты: Дс–Жм, 09:00–18:00. Уақыттан тыс — кейін жауап береміз.',
+    en: 'Business hours: Mon–Fri, 09:00–18:00. Outside hours — we’ll reply later.',
   },
 
   ctaTitle: { ru: 'Обсудим задачу и дадим понятный план', kk: 'Міндетті талқылап, түсінікті жоспар береміз', en: 'Let’s discuss and provide a clear plan' },

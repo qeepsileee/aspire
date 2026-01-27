@@ -2,6 +2,8 @@
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import { useLang } from '@/app/lib/useLang';
+import { useState } from "react";
+
 
 function cn(...c: Array<string | false | undefined>) {
   return c.filter(Boolean).join(" ");
@@ -38,16 +40,62 @@ function Stat({
   );
 }
 
-function MiniInput({ label }: { label: string }) {
+function MiniInput({
+  label,
+  value,
+  onChange,
+  placeholder,
+  type = 'text',
+  required,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+  type?: string;
+  required?: boolean;
+}) {
   return (
     <label className="block">
-      <div className="text-xs font-medium text-slate-500">{label}</div>
-      <div className="mt-2 h-10 rounded-xl border border-slate-200 bg-white px-3 flex items-center text-sm text-slate-400">
-        —
+      <div className="text-xs font-medium text-slate-600">
+        {label} {required ? <span className="text-rose-500">*</span> : null}
       </div>
+
+      <input
+        type={type}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        required={required}
+        className="mt-2 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-200"
+      />
     </label>
   );
 }
+function MiniTextarea({
+  label,
+  value,
+  onChange,
+  placeholder,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+}) {
+  return (
+    <label className="block">
+      <div className="text-xs font-medium text-slate-600">{label}</div>
+      <textarea
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="mt-2 min-h-[96px] w-full resize-none rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-200"
+      />
+    </label>
+  );
+}
+
 
 function Bullet({
   title,
@@ -84,6 +132,59 @@ function ValueCard({
 
 export default function AboutPage() {
   const { t } = useLang();
+const [name, setName] = useState('');
+const [phone, setPhone] = useState('');
+const [email, setEmail] = useState('');
+const [subject, setSubject] = useState('');
+const [company, setCompany] = useState('');
+const [role, setRole] = useState('');
+const [message, setMessage] = useState('');
+const [sending, setSending] = useState(false);
+const [status, setStatus] = useState<'idle' | 'ok' | 'err'>('idle');
+
+const canSend =
+  name.trim() &&
+  (phone.trim() || email.trim()) &&
+  subject.trim() &&
+  message.trim() &&
+  !sending;
+
+
+async function submitQuick() {
+  if (!canSend) return;
+
+  setSending(true);
+  setStatus('idle');
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+  source: 'about',
+  name,
+  phone,
+  email,
+  company,
+  role,
+  subject,
+  message,
+}),
+    });
+    if (!res.ok) throw new Error('Send failed');
+    setStatus('ok');
+    setName('');
+    setPhone('');
+    setEmail('');
+    setSubject('');
+    setCompany('');
+    setRole('');
+    setMessage('');
+  } catch {
+    setStatus('err');
+  } finally {
+    setSending(false);
+  }
+}
 
   return (
     <main
@@ -117,7 +218,7 @@ export default function AboutPage() {
 
                       <div data-aos="fade-right" className="mt-7 flex flex-col sm:flex-row gap-3">
                         <Link
-                          href="/request"
+                         href="/contacts"
                           className="inline-flex items-center justify-center rounded-full bg-[var(--brand-dark)] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:opacity-95 active:opacity-90"
                         >
                           {t('about.heroBtnConsult')}
@@ -132,36 +233,97 @@ export default function AboutPage() {
                     </div>
                     <div className="lg:col-span-5 flex lg:justify-end">
                       <div data-aos="fade-left" className="w-full max-w-md">
-                        <div className="rounded-[26px] border border-slate-200 bg-white/70 backdrop-blur p-6 shadow-sm">
-                          <div className="flex items-center justify-between">
-                            <div className="text-sm font-semibold text-slate-900">
-                              {t('about.quickTitle')}
-                            </div>
-                            
-                          </div>
+                        <div className="rounded-[26px] border border-slate-200 bg-white/80 backdrop-blur p-6 shadow-sm">
+  <div className="flex items-center justify-between">
+    <div className="text-sm font-semibold text-slate-900">
+      {t('about.quickTitle')}
+    </div>
 
-                          <p className="mt-2 text-sm text-slate-600">
-                           {t('about.quickDesc')}
-                          </p>
+    
+  </div>
 
-                          <div className="mt-5 grid gap-3">
-                            <MiniInput label={t('about.quickName')} />
-                            <MiniInput label={t('about.quickContact')} />
-                            <div className="grid grid-cols-2 gap-3">
-                              <MiniInput label={t('about.quickCompany')} />
-                              <MiniInput label={t('about.quickRole')}/>
-                            </div>
-                          </div>
+  <p className="mt-2 text-sm text-slate-600">
+    {t('about.quickDesc')}
+  </p>
+
+  <div className="mt-5 grid gap-3">
+    <MiniInput
+      label={t('about.quickName')}
+      value={name}
+      onChange={setName}
+      placeholder="Иван"
+      required
+    />
+
+  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+  <MiniInput
+    label={t('about.quickPhone')}
+    value={phone}
+    onChange={setPhone}
+    placeholder={t('about.quickPhonePh')}
+  />
+  <MiniInput
+    label={t('about.quickEmail')}
+    value={email}
+    onChange={setEmail}
+    placeholder={t('about.quickEmailPh')}
+    type="email"
+  />
+</div>
+<MiniInput
+  label={t('about.quickSubject')}
+  value={subject}
+  onChange={setSubject}
+  placeholder={t('about.quickSubjectPh')}
+  required
+/>
 
 
-                          <div className="mt-3 text-xs text-slate-500">
-                            Данные обрабатываются конфиденциально.
-                          </div>
-                        </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <MiniInput
+        label={t('about.quickCompany')}
+        value={company}
+        onChange={setCompany}
+        placeholder="Компания"
+      />
+      <MiniInput
+        label={t('about.quickRole')}
+        value={role}
+        onChange={setRole}
+        placeholder="Должность"
+      />
+    </div>
+<MiniTextarea
+  label={t('about.quickMessage')}
+  value={message}
+  onChange={setMessage}
+  placeholder={t('about.quickMessagePlaceholder')}
+/>
+
+
+  <button
+  type="button"
+  onClick={submitQuick}
+  disabled={!canSend}
+  className="mt-1 inline-flex items-center justify-center rounded-xl bg-[var(--brand-dark)] px-4 py-3 text-sm font-semibold text-white shadow-sm hover:opacity-95 active:opacity-90 disabled:opacity-50"
+>
+  {sending ? t('about.quickSending') : t('about.quickSend')}
+</button>
+
+{status === 'ok' ? (
+  <div className="text-sm text-emerald-600">
+    {t('about.quickSent')} ✅
+  </div>
+) : status === 'err' ? (
+  <div className="text-sm text-rose-600">
+    {t('about.quickError')} ❌
+  </div>
+) : null}
+  </div>
+</div>
                       </div>
                     </div>
                   </div>
-
                   <div className="mt-10 grid gap-4 md:grid-cols-12">
                     <div className="md:col-span-4">
                   <Stat tone="dark" big={t('about.stats1Big')} title={t('about.stats1Title')} subtitle={t('about.stats1Sub')} />
@@ -271,12 +433,7 @@ export default function AboutPage() {
                    {t('about.missionDesc')}
                   </p>
 
-                  <div className="mt-8 rounded-[22px] border border-white/10 bg-white/5 p-6">
-                    <div data-aos="fade-right" className="text-sm font-semibold text-white">{t('about.focusTitle')}</div>
-                    <div data-aos="fade-right" className="mt-2 text-sm text-white/70">
-                     {t('about.focusDesc')}
-                    </div>
-                  </div>
+               
                 </div>
 
                 <div className="lg:col-span-7">
@@ -288,13 +445,6 @@ export default function AboutPage() {
 <Bullet title={t('about.bullet4Title')} desc={t('about.bullet4Desc')} />
 
                     </div>
-                  </div>
-
-                  <div className="mt-6 grid gap-4 md:grid-cols-3">
-                <Stat tone="mint" big={t('about.missionStat1Big')} title={t('about.missionStat1Title')} subtitle={t('about.missionStat1Sub')} />
-<Stat tone="dark" big={t('about.missionStat2Big')} title={t('about.missionStat2Title')} subtitle={t('about.missionStat2Sub')} />
-<Stat tone="light" big={t('about.missionStat3Big')} title={t('about.missionStat3Title')} subtitle={t('about.missionStat3Sub')} />
-
                   </div>
                 </div>
               </div>
@@ -333,7 +483,7 @@ export default function AboutPage() {
                 </p>
                 <div data-aos="zoom-in" className="mt-7">
                   <Link
-                    href="/request"
+                    href="/contacts"
                   className="inline-flex items-center justify-center rounded-full bg-[#3b82f6] px-7 py-3 text-sm font-semibold text-white hover:opacity-95"
                   >
                     {t('about.ctaBtn')}

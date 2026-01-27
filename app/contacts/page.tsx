@@ -2,6 +2,7 @@
 import Footer from "@/components/Footer";
 import Link from "next/link";
 import { useLang } from '@/app/lib/useLang';
+import { useState } from "react";
 
 function cn(...c: Array<string | false | undefined>) {
   return c.filter(Boolean).join(" ");
@@ -13,38 +14,52 @@ function Field({
   as = "input",
   type = "text",
   required,
+  value,
+  onChange,
+  name,
 }: {
   label: string;
   placeholder?: string;
   as?: "input" | "textarea";
   type?: string;
   required?: boolean;
+  value: string;
+  onChange: (v: string) => void;
+  name?: string;
 }) {
   const common =
     "mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-200";
 
   return (
-    <label  className="block">
+    <label className="block">
       <div className="text-xs font-medium text-slate-600">
         {label} {required ? <span className="text-rose-500">*</span> : null}
       </div>
+
       {as === "textarea" ? (
         <textarea
+          name={name}
           required={required}
           placeholder={placeholder}
           className={cn(common, "min-h-[120px] resize-none")}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
         />
       ) : (
         <input
+          name={name}
           required={required}
           type={type}
           placeholder={placeholder}
           className={common}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
         />
       )}
     </label>
   );
 }
+
 
 function ContactChip({
   title,
@@ -90,24 +105,103 @@ function Stat({
     tone === "dark"
       ? "bg-[var(--brand-dark)] text-white"
       : tone === "mint"
-      ? "bg-[var(--brand-mint)] text-slate-900"
+      ? "bg-[var(--brand-mint)]/25 text-slate-900 border border-slate-200/60"
       : "bg-white text-slate-900 border border-slate-200";
 
   const sub = tone === "dark" ? "text-white/70" : "text-slate-600";
 
   return (
-    <div data-aos="flip-right" className={cn("rounded-[26px] p-6 shadow-sm", cls)}>
-      <div className="text-3xl font-semibold">{big}</div>
-      <div className="mt-3 text-sm">
-        <div className="font-semibold">{title}</div>
-        {subtitle ? <div className={cn("mt-1", sub)}>{subtitle}</div> : null}
+    <div
+      data-aos="flip-right"
+      className={cn(
+        // нормальная карточка, не бейдж
+        "w-full max-w-sm rounded-2xl px-6 py-4 shadow-sm",
+        cls
+      )}
+    >
+      <div className="grid grid-cols-[auto,1fr] items-center gap-4">
+        {/* big */}
+        <div className="text-3xl font-semibold tracking-tight whitespace-nowrap">
+          {big}
+        </div>
+
+        {/* text */}
+        <div className="min-w-0">
+          <div className="text-sm font-semibold leading-snug break-words">
+            {title}
+          </div>
+          {subtitle ? (
+            <div className={cn("mt-1 text-xs leading-snug break-words", sub)}>
+              {subtitle}
+            </div>
+          ) : null}
+        </div>
       </div>
     </div>
   );
 }
 
+
+
 export default function ContactsPage() {
   const { t } = useLang();
+const [name, setName] = useState('');
+const [phone, setPhone] = useState('');
+const [email, setEmail] = useState('');
+const [subject, setSubject] = useState('');
+const [message, setMessage] = useState('');
+const [company, setCompany] = useState('');
+const [role, setRole] = useState('');
+const [sending, setSending] = useState(false);
+const [status, setStatus] = useState<'idle' | 'ok' | 'err'>('idle');
+const canSend =
+  name.trim() &&
+  (email.trim() || phone.trim()) &&
+  subject.trim() &&
+  message.trim() &&
+  !sending;
+
+async function submitContactForm() {
+  if (!canSend) return;
+
+  setSending(true);
+  setStatus('idle');
+
+  try {
+    const res = await fetch('/api/contact', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({
+  source: 'contacts',
+  name,
+  phone,
+  email,
+  company,
+  role,
+  subject,
+  message,
+}),
+
+});
+
+
+    if (!res.ok) throw new Error('Send failed');
+
+    setStatus('ok');
+    setName('');
+    setPhone('');
+    setEmail('');
+    setSubject('');
+    setMessage('');
+    setCompany('');
+setRole('');
+
+  } catch {
+    setStatus('err');
+  } finally {
+    setSending(false);
+  }
+}
 
   return (
     <main
@@ -137,12 +231,15 @@ export default function ContactsPage() {
               {t('contacts.heroDesc')}
               </p>
 
-              <div className="mt-7 grid gap-4 md:grid-cols-3">
-              <Stat big={t('contacts.stat1Big')} title={t('contacts.stat1Title')} subtitle={t('contacts.stat1Sub')} tone="mint" />
-<Stat big={t('contacts.stat2Big')} title={t('contacts.stat2Title')} subtitle={t('contacts.stat2Sub')} tone="dark" />
-<Stat big={t('contacts.stat3Big')} title={t('contacts.stat3Title')} subtitle={t('contacts.stat3Sub')} tone="light" />
+         <div className="mt-7 flex justify-center">
+  <Stat
+    big={t('contacts.stat1Big')}
+    title={t('contacts.stat1Title')}
+    subtitle={t('contacts.stat1Sub')}
+    tone="mint"
+  />
+</div>
 
-              </div>
             </div>
           </section>
           <section className="px-6 md:px-24 py-10 md:py-12 bg-[#f7faf9]">
@@ -152,21 +249,15 @@ export default function ContactsPage() {
                   <div className="text-sm font-semibold text-slate-900">{t('contacts.leftTitle')}</div>
                   <div className="mt-6 grid gap-4">
                     <ContactChip
-                      title={t('contacts.telegramTitle')}
-                      value="@aspire_consult_kz"
-                      href="https://t.me/aspire_consult_kz"
-                      icon="✈"
-                    />
-                    <ContactChip
                       title={t('contacts.whatsappTitle')}
-                      value="+7 (777) 000-00-00"
-                      href="https://wa.me/77770000000"
+                      value="+7 (771) 730 80 10"
+                      href="https://wa.me/77717308010"
                       icon="☎"
                     />
                     <ContactChip
                       title={t('contacts.emailTitle')}
-                      value="hello@aspireconsult.kz"
-                      href="mailto:hello@aspireconsult.kz"
+                      value="aspirekaz@gmail.com"
+                      href="mailto:aspirekaz@gmail.com"
                       icon="✉"
                     />
                   </div>
@@ -187,47 +278,116 @@ export default function ContactsPage() {
                   <p className="mt-2 text-sm text-slate-600">
                    {t('contacts.requestCardDesc')}
                   </p>
-                  <Link
-                    href="/request"
-                    className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-[var(--brand-dark)] px-4 py-3 text-sm font-semibold text-white hover:opacity-95"
-                  >
-                   {t('contacts.requestBtn')}
-                  </Link>
+                  <button
+  type="button"
+  onClick={() => {
+    const el = document.getElementById('contact-form');
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }}
+  className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-[var(--brand-dark)] px-4 py-3 text-sm font-semibold text-white hover:opacity-95"
+>
+  {t('contacts.requestBtn')}
+</button>
+
                   <div className="mt-3 text-xs text-slate-500">
                    {t('contacts.requestNote')}
                   </div>
                 </div>
               </div>
               <div className="lg:col-span-7">
+                <div id="contact-form">
                 <div data-aos="flip-right"  className="rounded-[26px] border border-slate-200 bg-white p-7 shadow-sm">
                   <div className="text-sm font-semibold text-slate-900">
                    {t('contacts.formTitle')}
                   </div>
-                  <form
-                    className="mt-6 grid gap-4"
-                    onSubmit={(e)=>{ e.preventDefault(); alert(t('contacts.formDemoAlert')); }}
-                  >
-                    <div className="grid gap-4 md:grid-cols-2">
-                      <Field label={t('contacts.fName')} placeholder={t('contacts.fNamePh')} required />
-                      <Field label={t('contacts.fPhone')} placeholder={t('contacts.fPhonePh')} />
-                    </div>
-                     <Field label={t('contacts.fEmail')} placeholder={t('contacts.fEmailPh')} type="email" required />
-                     <Field label={t('contacts.fSubject')} placeholder={t('contacts.fSubjectPh')} required />
-                     <Field label={t('contacts.fMsg')} placeholder={t('contacts.fMsgPh')} as="textarea" required />
-                    <div  className="flex flex-col sm:flex-row gap-3 mt-2">
-                      <button
-                        type="submit"
-                        className="inline-flex items-center justify-center rounded-xl bg-[#3b82f6] px-5 py-3 text-sm font-semibold text-white hover:opacity-95"
-                      >
-                        {t('contacts.sendBtn')}
-                      </button>
-                    </div>
-                    <div className="mt-2 text-xs text-slate-500 leading-relaxed">
-                     {t('contacts.privacySmall')}
-                    </div>
-                  </form>
-                </div>
+                 <form
+  className="mt-6 grid gap-4"
+  onSubmit={(e) => {
+    e.preventDefault();
+    submitContactForm();
+  }}
+>
+  <div className="grid gap-4 md:grid-cols-2">
+    <Field
+      label={t('contacts.fName')}
+      placeholder={t('contacts.fNamePh')}
+      required
+      value={name}
+      onChange={setName}
+      name="name"
+    />
+    <Field
+      label={t('contacts.fPhone')}
+      placeholder={t('contacts.fPhonePh')}
+      value={phone}
+      onChange={setPhone}
+      name="phone"
+    />
+  </div>
+<div className="grid gap-4 md:grid-cols-2">
+  <Field
+    label={t('contacts.fCompany')}
+    placeholder={t('contacts.fCompanyPh')}
+    value={company}
+    onChange={setCompany}
+    name="company"
+  />
+  <Field
+    label={t('contacts.fRole')}
+    placeholder={t('contacts.fRolePh')}
+    value={role}
+    onChange={setRole}
+    name="role"
+  />
+</div>
 
+  <Field
+    label={t('contacts.fEmail')}
+    placeholder={t('contacts.fEmailPh')}
+    type="email"
+    required
+    value={email}
+    onChange={setEmail}
+    name="email"
+  />
+
+  <Field
+    label={t('contacts.fSubject')}
+    placeholder={t('contacts.fSubjectPh')}
+    required
+    value={subject}
+    onChange={setSubject}
+    name="subject"
+  />
+
+  <Field
+    label={t('contacts.fMsg')}
+    placeholder={t('contacts.fMsgPh')}
+    as="textarea"
+    required
+    value={message}
+    onChange={setMessage}
+    name="message"
+  />
+
+  <div className="flex flex-col sm:flex-row gap-3 mt-2 items-center">
+    <button
+      type="submit"
+      disabled={!canSend}
+      className="inline-flex items-center justify-center rounded-xl bg-[#3b82f6] px-5 py-3 text-sm font-semibold text-white hover:opacity-95 disabled:opacity-50"
+    >
+      {sending ? (t('contacts.sendingBtn') ?? 'Отправляем...') : t('contacts.sendBtn')}
+    </button>
+
+    {status === 'ok' ? (
+      <div className="text-sm text-emerald-600">{t('contacts.sentOk') ?? 'Отправлено ✅'}</div>
+    ) : status === 'err' ? (
+      <div className="text-sm text-rose-600">{t('contacts.sentErr') ?? 'Не удалось отправить ❌'}</div>
+    ) : null}
+  </div>
+</form>
+</div>
+                </div>
                 <div  data-aos="flip-right" className="mt-6 rounded-[26px] bg-[var(--brand-dark)] text-white border border-white/10 p-7 shadow-sm">
                   <div className="text-lg font-semibold">{t('contacts.fastTitle')}</div>
                   <p className="mt-2 text-sm text-white/70">
@@ -235,19 +395,13 @@ export default function ContactsPage() {
                   </p>
                   <div className="mt-5 flex flex-col sm:flex-row gap-3">
                     <a
-                      href="https://t.me/aspire_consult_kz"
-                      className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[var(--brand-dark)] hover:bg-slate-100"
-                    >
-                      Telegram
-                    </a>
-                    <a
-                      href="https://wa.me/77770000000"
-                      className="inline-flex items-center justify-center rounded-xl bg-white/10 border border-white/15 px-5 py-3 text-sm font-semibold text-white hover:bg-white/15"
+                      href="https://wa.me/+77717308010"
+                        className="inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-semibold text-[var(--brand-dark)] hover:bg-slate-100"
                     >
                       WhatsApp
                     </a>
                     <a
-                      href="mailto:hello@aspireconsult.kz"
+                      href="mailto:aspirekaz@gmail.com"
                       className="inline-flex items-center justify-center rounded-xl bg-white/10 border border-white/15 px-5 py-3 text-sm font-semibold text-white hover:bg-white/15"
                     >
                       Email
@@ -261,24 +415,7 @@ export default function ContactsPage() {
               </div>
             </div>
           </section>
-          <section className="bg-[#0b1f33] px-6 md:px-10 py-12">
-            <div data-aos="zoom-in" className="mx-auto max-w-4xl text-center">
-              <h3 className="text-2xl md:text-4xl font-semibold text-white">
-                {t('contacts.ctaTitle')}
-              </h3>
-              <p className="mt-3 text-sm md:text-base text-white/70">
-                {t('contacts.ctaDesc')}
-              </p>
-              <div className="mt-7">
-                <Link
-                  href="/request"
-                  className="inline-flex items-center justify-center rounded-full bg-[#3b82f6] px-7 py-3 text-sm font-semibold text-white hover:opacity-95"
-                >
-                 {t('contacts.ctaBtn')}
-                </Link>
-              </div>
-            </div>
-          </section>
+  
           <Footer year={2026}/>
         </div>
       </div>
